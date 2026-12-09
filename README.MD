@@ -263,6 +263,23 @@ Deliberate differences from the original Angular frontend:
   Angular showed it even when nothing would load.
 - The B2C "Producers" tab skips the "Learn more about…" heading and the producer-organization heading when
   there is nothing under them (Angular always rendered them empty).
+- The B2C product page (`/p-cd/…`) has its own layout, in the label's colours:
+  - The tabs are numbered chapters, in a sticky header on wide screens and in a bottom tab bar on phones.
+    Each chapter shows its number ("02 / 05") and ends with a link to the next one.
+  - A scanned batch is marked "Scanned · Lot …" with its order number.
+  - The intro adds the label's description, key facts (origin, farmers, processing steps) and a card for
+    each tab.
+  - The journey shows summary figures next to the timeline and map; clicking a step moves the map to it.
+  - The "Producers" tab also shows the label's published producer, origin (map and farmer counts),
+    production and sustainability fields.
+  - Missing data is said to be missing instead of shown as a value:
+    - A price that wasn't recorded reads "Not recorded" (Angular drew a $0 bar).
+    - Without a cupping score, a note replaces the quality graphic.
+    - Empty flavour, roasting and certificate sections say so (Angular showed "/").
+  - Sent feedback shows a thank-you panel instead of a toast.
+  - The page stays light when the app uses the dark theme.
+  - The footer shows the producer's contact details and the current year.
+  - The header and every chapter use the full width of wide screens, with larger tab labels.
 - Long forms (company, facility, processing action, value chain, farmer / collector, product and QR label,
   processing order, bulk payment) list their sections in an "On this page" rail beside the form, or a sticky
   "Jump to" menu on narrower screens. Sections with errors are marked there, and each section can be linked

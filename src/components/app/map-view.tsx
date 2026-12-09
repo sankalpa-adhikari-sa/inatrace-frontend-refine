@@ -36,7 +36,7 @@ export type MapViewProps = {
   /** Fit the camera to all shapes whenever this value changes. */
   fitKey?: unknown;
   /** Fly to these points whenever `key` changes (e.g. "show this plot"). */
-  focus?: { key: unknown; points: MapPoint[] };
+  focus?: { key: unknown; points: MapPoint[]; maxZoom?: number };
   center?: MapPoint;
   zoom?: number;
   className?: string;

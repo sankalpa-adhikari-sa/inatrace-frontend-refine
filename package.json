@@ -6,6 +6,7 @@
   "type": "module",
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "@fontsource-variable/sometype-mono": "5.3.1",
     "@refinedev/core": "^5.0.8",
     "@refinedev/devtools": "^2.0.1",
     "@refinedev/kbar": "^2.0.0",

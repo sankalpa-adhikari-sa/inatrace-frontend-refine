@@ -108,8 +108,13 @@ export default function MapView({
       handlers.current.onMapClick?.({ lat: e.lngLat.lat, lng: e.lngLat.lng });
     });
     m.on("load", () => setLoaded(true));
+    // MapLibre only follows window resizes; a container that gets its size later (layout, tabs, grids
+    // settling) would otherwise keep a canvas of the size it had at creation.
+    const resize = new ResizeObserver(() => m.resize());
+    resize.observe(container.current!);
     setMap(m);
     return () => {
+      resize.disconnect();
       m.remove();
       setMap(null);
       setLoaded(false);
@@ -221,7 +226,7 @@ export default function MapView({
     if (points.length === 0) return;
     const bounds = new maplibregl.LngLatBounds(lngLat(points[0]), lngLat(points[0]));
     for (const p of points) bounds.extend(lngLat(p));
-    map.fitBounds(bounds, { padding: 64, maxZoom: 17 });
+    map.fitBounds(bounds, { padding: 64, maxZoom: focus.maxZoom ?? 17 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map, focus?.key]);
 

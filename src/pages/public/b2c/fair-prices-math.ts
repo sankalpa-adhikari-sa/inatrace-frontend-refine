@@ -59,3 +59,38 @@ export function farmGatePrices(s: ApiBusinessToCustomerSettings, qr: ApiQrTagPub
   const total = (100 * (mode === "PERCENT_VALUE" ? farmGatePrice : product)) / average;
   return { average, increase, total };
 }
+
+const enabled = (mode?: string) => !!mode && mode !== "DISABLED";
+
+/**
+ * What the label shows about prices, for the fair-prices tab: each graphic is null when the label turns
+ * it off. A price the batch and the label don't have is `known: false` ("Not recorded", never a $0 bar).
+ */
+export function priceSummary(s: ApiBusinessToCustomerSettings, qr: ApiQrTagPublic) {
+  const producer = producerPrices(s, qr);
+  const producerKnown = !!(qr.priceToProducer || s.manualProducerPrice);
+  const farmGate = farmGatePrices(s, qr);
+  const farmGateKnown = !!(qr.priceToFarmer || s.manualFarmGatePrice) && Number.isFinite(farmGate.total);
+  return {
+    producer: enabled(s.graphicPriceToProducer)
+      ? {
+          ...producer,
+          mode: s.graphicPriceToProducer!,
+          known: producerKnown,
+          vsWorld: producerKnown && producer.world > 0 ? Math.round((producer.product / producer.world - 1) * 100) : null,
+        }
+      : null,
+    farmGate: enabled(s.graphicFarmGatePrice)
+      ? {
+          ...farmGate,
+          mode: s.graphicFarmGatePrice!,
+          known: farmGateKnown,
+          vsAverage: farmGateKnown && farmGate.average > 0 ? Math.round(farmGate.total - 100) : null,
+        }
+      : null,
+  };
+}
+
+/** `12` → "$12", or "12%" for the percent mode. */
+export const formatPrice = (value: number, mode?: string) =>
+  mode === "PERCENT_VALUE" ? `${value}%` : `$${value.toLocaleString()}`;

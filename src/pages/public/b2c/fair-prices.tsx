@@ -1,133 +1,186 @@
 import { useTranslate } from "@refinedev/core";
+import { HandCoins, TrendingUp } from "lucide-react";
 import { RichHtml } from "@/components/app/rich-html";
+import { cn } from "@/lib/utils";
 import { useB2c } from "./context";
-import { farmGatePrices, producerPrices } from "./fair-prices-math";
-import { B2cMain } from "./layout";
-
-const GRAPH_HEIGHT = 220;
+import { farmGatePrices, formatPrice, priceSummary } from "./fair-prices-math";
+import { B2cCard, B2cEmpty, B2cGrid, B2cMain, numbering, PROSE } from "./layout";
 
 export function B2cFairPrices() {
   const translate = useTranslate();
   const { settings: s, qr, field, productName } = useB2c();
   const producerMode = s.graphicPriceToProducer;
-  const farmGateMode = s.graphicFarmGatePrice;
+  const prices = priceSummary(s, qr);
 
-  const { world, fair, product } = producerPrices(s, qr);
-  const money = (v: number) => (producerMode === "PERCENT_VALUE" ? `${v}%` : `$${v}`);
+  const { world, fair, product } = prices.producer ?? { world: 0, fair: 0, product: 0 };
+  // No price on the batch or the label means "not recorded", not "paid nothing".
+  const producerPriceKnown = !!prices.producer?.known;
+  const money = (v: number) => formatPrice(v, producerMode);
   const unit = {
     PER_CONTAINER: translate("b2c.fields.perContainer"),
     PER_KG: translate("b2c.fields.perKg"),
     PERCENT_VALUE: translate("b2c.fields.value"),
   }[producerMode as string];
+  const vsWorld = prices.producer?.vsWorld ?? null;
 
   const farmGate = farmGatePrices(s, qr);
+  const farmGateKnown = !!prices.farmGate?.known;
+  const vsAverage = prices.farmGate?.vsAverage ?? null;
   const incomeTitle = `${translate("b2c.titles.increaseOfFarmersIncomeThrough")} ${productName}`;
 
+  const showProducer = !!prices.producer;
+  const showFarmGate = !!prices.farmGate;
+  const next = numbering();
+  // Side by side from `lg` up; a card on its own takes the whole row.
+  const span = showProducer && showFarmGate ? undefined : "lg:col-span-2";
+
   return (
-    <B2cMain title={translate("b2c.titles.fairPrices")}>
-      {producerMode && producerMode !== "DISABLED" && (
-        <>
-          <p>
-            {translate("b2c.texts.yourCoffeePackageIsPart", { orderId: qr.orderId ?? "", unit })}
+    <B2cMain title={translate("b2c.titles.fairPrices")} lead={translate("b2c.descriptions.fairPrices")}>
+      <B2cGrid>
+      {showProducer && (
+        <B2cCard title={translate("b2c.titles.pricePaidToProducers")} index={next()} className={span}>
+          <p className="text-neutral-600">
+            {qr.orderId
+              ? translate("b2c.texts.yourCoffeePackageIsPart", { orderId: qr.orderId, unit })
+              : translate("b2c.texts.belowYouCanSeeHow", { unit })}
           </p>
+          {vsWorld != null && (
+            <Headline
+              value={money(product)}
+              unit={unit}
+              label={productName}
+              delta={vsWorld}
+              deltaLabel={translate("b2c.texts.vsWorldMarketPrice")}
+            />
+          )}
           <Bars
-            bars={[
+            rows={[
+              { key: "world", label: translate("b2c.fields.worldMarketPriceForArabica"), value: world, text: money(world) },
+              { key: "fair", label: translate("b2c.fields.fairtradePrice"), value: fair, text: money(fair) },
               {
-                label: translate("b2c.fields.worldMarketPriceForArabica"),
-                value: money(world),
-                height: world,
-                color: s.secondaryColor,
+                key: "product",
+                label: productName,
+                value: producerPriceKnown ? product : null,
+                text: producerPriceKnown ? money(product) : translate("b2c.texts.notRecorded"),
+                highlight: true,
               },
-              {
-                label: translate("b2c.fields.fairtradePrice"),
-                value: money(fair),
-                height: fair,
-                color: s.secondaryColor,
-              },
-              { label: productName, value: money(product), height: product, color: s.primaryColor },
             ]}
           />
-          <RichHtml html={field("comparisonOfPrice.description")} />
-        </>
+          <RichHtml html={field("comparisonOfPrice.description")} className={PROSE} />
+        </B2cCard>
       )}
-      {farmGateMode && farmGateMode !== "DISABLED" && (
-        <>
-          <h2 className="mt-4 text-xl font-semibold">{incomeTitle}</h2>
-          <StackedBar
-            total={farmGate.total}
-            caption={incomeTitle}
-            top={{
-              label: translate("b2c.fields.pricePaidIfSoldAs", { productName }),
-              value: farmGate.increase,
-              color: s.primaryColor,
-            }}
-            base={{
-              label: translate("b2c.fields.averagePricePaidIfNot", { productName }),
-              value: `$${farmGate.average}`,
-            }}
+      {showFarmGate && (
+        <B2cCard title={incomeTitle} index={next()} className={span}>
+          {vsAverage != null && (
+            <Headline
+              value={farmGate.increase}
+              label={translate("b2c.fields.pricePaidIfSoldAs", { productName })}
+              delta={vsAverage}
+              deltaLabel={translate("b2c.texts.vsRegionalAverage")}
+            />
+          )}
+          <Bars
+            rows={[
+              {
+                key: "average",
+                label: translate("b2c.fields.averagePricePaidIfNot", { productName }),
+                value: 100,
+                text: `$${farmGate.average}`,
+              },
+              {
+                key: "product",
+                label: translate("b2c.fields.pricePaidIfSoldAs", { productName }),
+                value: farmGateKnown ? Math.max(farmGate.total, 0) : null,
+                text: farmGateKnown ? farmGate.increase : translate("b2c.texts.notRecorded"),
+                highlight: true,
+              },
+            ]}
           />
-          <RichHtml html={field("settings.incomeIncreaseDescription")} />
-        </>
+          <RichHtml html={field("settings.incomeIncreaseDescription")} className={PROSE} />
+        </B2cCard>
       )}
+      {!showProducer && !showFarmGate && (
+        <B2cCard className={span}>
+          <B2cEmpty Icon={HandCoins}>{translate("b2c.texts.noPriceInformationPublished")}</B2cEmpty>
+        </B2cCard>
+      )}
+      </B2cGrid>
     </B2cMain>
   );
 }
 
-/**
- * Vertical bars with the value above each bar and the label below it. Values are
- * labelled directly (3 bars), so no legend is needed; text stays in text ink.
- */
-function Bars({ bars }: { bars: { label: string; value: string; height: number; color?: string }[] }) {
-  const max = Math.max(...bars.map((b) => b.height), 1);
+/** The one number the card is about, with how it compares. */
+function Headline({
+  value,
+  unit,
+  label,
+  delta,
+  deltaLabel,
+}: {
+  value: string;
+  unit?: string;
+  label: string;
+  delta: number;
+  deltaLabel: string;
+}) {
+  const up = delta >= 0;
   return (
-    <figure
-      className="flex justify-center gap-6 py-4"
-      role="img"
-      aria-label={bars.map((b) => `${b.label}: ${b.value}`).join(", ")}
-    >
-      {bars.map((b) => (
-        <div key={b.label} className="flex w-24 flex-col items-center gap-2" title={`${b.label}: ${b.value}`}>
-          <div className="flex flex-col items-center justify-end" style={{ height: GRAPH_HEIGHT + 24 }}>
-            <span className="mb-1 text-sm font-semibold tabular-nums">{b.value}</span>
-            <span
-              className="w-12 rounded-t"
-              style={{ height: Math.max(2, (b.height / max) * GRAPH_HEIGHT), backgroundColor: b.color ?? "#a3a3a3" }}
-            />
-          </div>
-          <span className="text-center text-xs text-neutral-600">{b.label}</span>
-        </div>
-      ))}
-    </figure>
-  );
-}
-
-type StackPart = { label: string; value: string; color?: string };
-
-
-function StackedBar({ total, top, base, caption }: { total: number; top: StackPart; base: StackPart; caption: string }) {
-  const scale = GRAPH_HEIGHT / Math.max(Number.isFinite(total) ? total : 0, 100);
-  const baseHeight = 100 * scale;
-  const topHeight = GRAPH_HEIGHT - baseHeight;
-  const part = (p: StackPart, height: number, color: string) => (
-    <div className="flex border-t border-neutral-400" style={{ height }}>
-      <span className="w-40 pt-1 pr-1 text-[11px]/normal text-neutral-500">{p.label}</span>
+    <div className="flex flex-wrap items-end justify-between gap-3 rounded-xl bg-neutral-50 px-4 py-4">
+      <div className="flex flex-col gap-1">
+        <span className="font-mono text-[11px] tracking-[0.16em] text-neutral-500 uppercase">{label}</span>
+        <span className="flex items-baseline gap-1.5">
+          <span className="font-mono text-4xl font-medium tracking-tight text-neutral-900">{value}</span>
+          {unit && <span className="text-sm text-neutral-500">{unit}</span>}
+        </span>
+      </div>
       <span
-        className="w-24 shrink-0 pt-[10%] text-center text-base/tight font-semibold text-white tabular-nums"
-        style={{ backgroundColor: color }}
+        className={cn(
+          "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium",
+          up ? "bg-emerald-50 text-emerald-800" : "bg-neutral-100 text-neutral-700"
+        )}
       >
-        {p.value}
+        {up && <TrendingUp className="size-3.5" aria-hidden />}
+        {`${up ? "+" : ""}${delta}% ${deltaLabel}`}
       </span>
     </div>
   );
+}
+
+type Row = { key: string; label: string; value: number | null; text: string; highlight?: boolean };
+
+/**
+ * Horizontal bars from one baseline, each named above and valued at its tip. The batch's own price is in the brand
+ * colour and the references are grey, so no legend is needed.
+ */
+function Bars({ rows }: { rows: Row[] }) {
+  const max = Math.max(...rows.map((r) => r.value ?? 0), 1);
   return (
-    <figure
-      className="mx-auto my-4 flex w-64 flex-col"
-      role="img"
-      aria-label={`${top.label}: ${top.value}, ${base.label}: ${base.value}`}
-    >
-      {topHeight > 0 && part(top, topHeight, top.color ?? "#a3a3a3")}
-      {part(base, baseHeight, "#D8D8D8")}
-      <figcaption className="px-2 pt-3 text-center text-xs text-neutral-500">{caption}</figcaption>
+    <figure role="img" aria-label={rows.map((r) => `${r.label}: ${r.text}`).join(", ")}>
+      <ul className="flex flex-col gap-4" aria-hidden>
+        {rows.map((r) => (
+          <li key={r.key} className="flex flex-col gap-1.5" title={`${r.label}: ${r.text}`}>
+            <span className={cn("text-sm", r.highlight ? "font-medium text-neutral-900" : "text-neutral-600")}>
+              {r.label}
+            </span>
+            <span className="flex h-6 items-center gap-2 border-l border-neutral-300">
+              {r.value != null && (
+                <span
+                  className={cn("h-5 rounded-r-[4px] transition-[width]", r.highlight ? "bg-brand" : "bg-neutral-300")}
+                  style={{ width: `max(2px, ${(r.value / max) * 78}%)` }}
+                />
+              )}
+              <span
+                className={cn(
+                  "text-sm whitespace-nowrap",
+                  r.value == null ? "pl-1 text-neutral-400 italic" : "font-mono font-medium text-neutral-900"
+                )}
+              >
+                {r.text}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
     </figure>
   );
 }

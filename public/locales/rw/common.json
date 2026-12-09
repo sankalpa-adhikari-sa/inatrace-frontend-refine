@@ -64,7 +64,6 @@
       "backToTop": "Subira hejuru",
       "download": "Kuraho",
       "privacyPolicy": "Imirongo ngenderwaho ku bijyanye n'ibanga",
-      "productJourney": "URUGENDO RW'IGICURUZWA",
       "submit": "Tanga",
       "termsOfUse": "Amategeko yo kuyikoresha"
     },
@@ -102,18 +101,12 @@
       "worldMarketPriceForArabica": "Igiciro cy'ikawa ya Arabic ku isoko ry'isi",
       "worse": "Bibi kurushaho"
     },
-    "notifications": {
-      "submitted": "Cyoherejwe",
-      "successfullySubmitted": "Byoherejwe neza."
-    },
     "placeholders": {
       "enterEMail": "Shyiramo imeri",
       "enterYourAge": "Shyiramo imyaka yawe"
     },
     "texts": {
-      "allRightsReserved": "Uburenganzira bwose burihariwe",
       "carbonNeutral": "Carbon Neutral",
-      "copyright2023InaTrace": "Uburenganzira © 2023 INATrace.",
       "euOrganic": "Oruganike yemewe mu bihugu by'Uburayi",
       "fairtrade": "Fairtrade",
       "farmersFrom": "Abahinzi baturuka {{producer}}",
@@ -133,7 +126,6 @@
       "increaseOfFarmersIncomeThrough": "Kongera icyo umuhinzi yinjiza binyuze muri",
       "meetTheFarmers": "Menya abahinzi",
       "meetTheProducerOrganization": "Menya koperative y'abahinzi",
-      "pleaseAlsoAnswerTheFollowing": "Please also answer the following questions:",
       "privacyPolicy": "Imirongo ngenderwaho ku bijyanye n'ibanga",
       "productJourney": "URUGENDO RW'IGICURUZWA",
       "qualityAndCertificates": "Ubwiza na Seritifika",
