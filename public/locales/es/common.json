@@ -1351,24 +1351,65 @@
   },
   "public": {
     "buttons": {
+      "backToTop": "Volver arriba",
       "cookiePolicy": "Política de cookies",
+      "cookieSettings": "Configuración de cookies",
+      "deleteAllCookies": "Eliminar todas las cookies",
+      "download": "Descargar",
+      "gridView": "Cuadrícula",
+      "listView": "Lista",
       "login": "Iniciar sesión",
+      "open": "Abrir",
+      "playVideo": "Reproducir video",
       "privacyPolicy": "Política de privacidad",
       "readMore": "Leer más",
-      "termsAndConditions": "Términos y condiciones"
+      "scroll": "Desplazar",
+      "termsAndConditions": "Términos y condiciones",
+      "view": "Ver",
+      "watchOnYoutube": "Ver en YouTube"
+    },
+    "fields": {
+      "languages": "Idiomas",
+      "origin": "Origen"
     },
     "texts": {
+      "aQrCodeOnThePack": "Un código QR en el envase muestra el recorrido, los productores y la calidad del lote.",
       "appVersion": "Versión de la aplicación: {{version}}",
       "bmz": "BMZ",
       "environment": "Entorno: {{environmentName}}",
+      "farmerProfilesDeliveriesProcessing": "Perfiles de agricultores, entregas, procesamiento y pagos",
+      "followEachDeliveryFrom": "Siga cada entrega desde la finca, pasando por el procesamiento, hasta el estante, con cada paso registrado.",
       "giz": "GIZ",
+      "inFourLanguages": "En inglés, alemán, español y kinyarwanda",
       "ina": "INA",
       "inaTrace": "INATrace",
       "inaTraceIsAnOpenSource": "INATrace es una solución digital de código abierto que pone el foco en las personas. Diseñada para establecer cadenas de suministro agrícolas globales transparentes con el fin de mejorar las condiciones económicas de los pequeños productores, INATrace ofrece una trazabilidad de extremo a extremo que garantiza un pago justo.",
+      "lastUpdated": "Última actualización: {{date}}",
+      "manageCookies": "Elija qué cookies puede usar este sitio o elimínelas todas.",
+      "minRead": "{{count}} min de lectura",
+      "oneOpenSourceSystemFor": "Un sistema de código abierto para cooperativas, procesadores, comerciantes y quienes compran sus productos.",
+      "openSource": "Código abierto",
+      "openSourceTraceability": "Trazabilidad de código abierto para cadenas de suministro agrícolas, desde la finca hasta el consumidor.",
+      "plotMapsAndGeodata": "Mapas de parcelas y exportación GeoJSON para la normativa europea contra la deforestación",
+      "qrCodesThatOpenAProductPage": "Códigos QR que abren una página de producto para cada lote",
+      "recordWhatEachFarmerIs": "Registre lo que se paga a cada agricultor y muestre a compradores y consumidores el precio detrás del producto.",
       "thisArticleIsNotAvailable": "Este artículo no está disponible."
     },
     "titles": {
-      "inaTraceMakeAgriculturalSupplyChains": "INATrace: cadenas de suministro agrícolas transparentes y justas"
+      "aboutInaTrace": "Sobre INATrace",
+      "documents": "Documentos",
+      "fromTheFarmToTheConsumer": "De la finca al consumidor, cada paso registrado",
+      "inaTraceMakeAgriculturalSupplyChains": "INATrace: cadenas de suministro agrícolas transparentes y justas",
+      "knowledgeBlog": "Blog de conocimiento",
+      "legal": "Legal",
+      "onThisPage": "En esta página",
+      "payFarmersFairly": "Pagar con justicia a los agricultores",
+      "photos": "Fotos",
+      "supportedBy": "Con el apoyo de",
+      "tellTheProductsStory": "Contar la historia del producto",
+      "traceEveryBatch": "Rastrear cada lote",
+      "traceableFromFarmToShelf": "Trazable\nde la finca\nal estante.",
+      "whatInaTraceDoes": "Qué hace INATrace"
     }
   },
   "settings": {

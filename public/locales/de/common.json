@@ -1351,24 +1351,65 @@
   },
   "public": {
     "buttons": {
+      "backToTop": "Nach oben",
       "cookiePolicy": "Cookie-Richtlinie",
+      "cookieSettings": "Cookie-Einstellungen",
+      "deleteAllCookies": "Alle Cookies löschen",
+      "download": "Herunterladen",
+      "gridView": "Raster",
+      "listView": "Liste",
       "login": "Login",
+      "open": "Öffnen",
+      "playVideo": "Video abspielen",
       "privacyPolicy": "Datenschutzrichtlinie",
       "readMore": "Weiterlesen",
-      "termsAndConditions": "Geschäftsbedingungen"
+      "scroll": "Scrollen",
+      "termsAndConditions": "Geschäftsbedingungen",
+      "view": "Ansehen",
+      "watchOnYoutube": "Auf YouTube ansehen"
+    },
+    "fields": {
+      "languages": "Sprachen",
+      "origin": "Ursprung"
     },
     "texts": {
+      "aQrCodeOnThePack": "Ein QR-Code auf der Verpackung zeigt die Reise, die Produzenten und die Qualität der Charge in der Hand.",
       "appVersion": "App Version: {{version}}",
       "bmz": "BMZ",
       "environment": "Umgebung: {{environmentName}}",
+      "farmerProfilesDeliveriesProcessing": "Bauernprofile, Lieferungen, Verarbeitung und Zahlungen",
+      "followEachDeliveryFrom": "Verfolgen Sie jede Lieferung vom Hof über die Verarbeitung bis ins Regal – jeder Schritt ist dokumentiert.",
       "giz": "GIZ",
+      "inFourLanguages": "Auf Englisch, Deutsch, Spanisch und Kinyarwanda",
       "ina": "INA",
       "inaTrace": "INATrace",
       "inaTraceIsAnOpenSource": "INATrace ist eine digitale Open-Source-Lösung, die den Menschen in den Mittelpunkt stellt. Entwickelt, um transparente globale landwirtschaftliche Lieferketten aufzubauen und so die wirtschaftliche Lage von Kleinbäuerinnen und Kleinbauern zu verbessern, bietet INATrace eine durchgängige Rückverfolgbarkeit, die faire Bezahlung sicherstellt.",
+      "lastUpdated": "Zuletzt aktualisiert am {{date}}",
+      "manageCookies": "Legen Sie fest, welche Cookies diese Website verwenden darf, oder entfernen Sie alle.",
+      "minRead": "{{count}} Min. Lesezeit",
+      "oneOpenSourceSystemFor": "Ein Open-Source-System für Genossenschaften, Verarbeiter, Händler und alle, die ihre Produkte kaufen.",
+      "openSource": "Open Source",
+      "openSourceTraceability": "Open-Source-Rückverfolgbarkeit für landwirtschaftliche Lieferketten, vom Hof bis zu den Verbraucherinnen und Verbrauchern.",
+      "plotMapsAndGeodata": "Parzellenkarten und GeoJSON-Export für die EU-Entwaldungsverordnung",
+      "qrCodesThatOpenAProductPage": "QR-Codes, die für jede Charge eine Produktseite öffnen",
+      "recordWhatEachFarmerIs": "Erfassen Sie, was jede Bäuerin und jeder Bauer erhält, und zeigen Sie Käufern und Verbrauchern den Preis hinter dem Produkt.",
       "thisArticleIsNotAvailable": "Dieser Artikel ist nicht verfügbar."
     },
     "titles": {
-      "inaTraceMakeAgriculturalSupplyChains": "INATrace: Landwirtschaftliche Lieferketten transparent und fair gestalten"
+      "aboutInaTrace": "Über INATrace",
+      "documents": "Dokumente",
+      "fromTheFarmToTheConsumer": "Vom Hof bis zu den Verbrauchern – jeder Schritt dokumentiert",
+      "inaTraceMakeAgriculturalSupplyChains": "INATrace: Landwirtschaftliche Lieferketten transparent und fair gestalten",
+      "knowledgeBlog": "Wissensblog",
+      "legal": "Rechtliches",
+      "onThisPage": "Auf dieser Seite",
+      "payFarmersFairly": "Bäuerinnen und Bauern fair bezahlen",
+      "photos": "Fotos",
+      "supportedBy": "Unterstützt von",
+      "tellTheProductsStory": "Die Geschichte des Produkts erzählen",
+      "traceEveryBatch": "Jede Charge zurückverfolgen",
+      "traceableFromFarmToShelf": "Rückverfolgbar\nvom Hof\nbis ins Regal.",
+      "whatInaTraceDoes": "Was INATrace leistet"
     }
   },
   "settings": {

@@ -1,10 +1,11 @@
-import { Article } from "../layout";
+import { useTranslate } from "@refinedev/core";
+import { PolicyPage } from "../layout";
 
 /** `/s/privacy` (PrivacyPageComponent) */
 export function PrivacyPolicyPage() {
+  const translate = useTranslate();
   return (
-    <Article>
-      <h2>Privacy policy</h2>
+    <PolicyPage title={translate("public.buttons.privacyPolicy")} updated="2020-05-02">
       <p>
         This privacy policy ("Policy") describes how Website Operator ("Website Operator", "we", "us" or "our")
         collects, protects and uses the personally identifiable information ("Personal Information") you ("User", "you"
@@ -272,7 +273,6 @@ export function PrivacyPolicyPage() {
         relating to individual rights and your Personal Information, you may send an email to{" "}
         <a href="mailto:info@af-coffee.com">info@af-coffee.com</a>
       </p>
-      <p>This document was last updated on May 2, 2020</p>
-    </Article>
+    </PolicyPage>
   );
 }

@@ -1351,24 +1351,65 @@
   },
   "public": {
     "buttons": {
+      "backToTop": "Back to top",
       "cookiePolicy": "Cookie policy",
+      "cookieSettings": "Cookie settings",
+      "deleteAllCookies": "Delete all cookies",
+      "download": "Download",
+      "gridView": "Grid",
+      "listView": "List",
       "login": "Login",
+      "open": "Open",
+      "playVideo": "Play video",
       "privacyPolicy": "Privacy policy",
       "readMore": "Read more",
-      "termsAndConditions": "Terms and conditions"
+      "scroll": "Scroll",
+      "termsAndConditions": "Terms and conditions",
+      "view": "View",
+      "watchOnYoutube": "Watch on YouTube"
+    },
+    "fields": {
+      "languages": "Languages",
+      "origin": "Origin"
     },
     "texts": {
+      "aQrCodeOnThePack": "A QR code on the pack opens the journey, the producers and the quality of the batch in hand.",
       "appVersion": "App version: {{version}}",
       "bmz": "BMZ",
       "environment": "Environment: {{environmentName}}",
+      "farmerProfilesDeliveriesProcessing": "Farmer profiles, deliveries, processing and payments",
+      "followEachDeliveryFrom": "Follow each delivery from the farm through processing to the shelf, with every step on record.",
       "giz": "GIZ",
+      "inFourLanguages": "In English, German, Spanish and Kinyarwanda",
       "ina": "INA",
       "inaTrace": "INATrace",
       "inaTraceIsAnOpenSource": "INATrace is an open-source digital solution that puts the focus on people. Designed to establish transparent global agricultural supply chains in order to improve the economic circumstances of smallholders, INATrace provides end-to-end traceability that ensures fair payment.",
+      "lastUpdated": "Last updated {{date}}",
+      "manageCookies": "Change which cookies this site may use, or remove them all.",
+      "minRead": "{{count}} min read",
+      "oneOpenSourceSystemFor": "One open-source system for cooperatives, processors, traders and the people who buy their products.",
+      "openSource": "Open source",
+      "openSourceTraceability": "Open-source traceability for agricultural supply chains, from the farm to the consumer.",
+      "plotMapsAndGeodata": "Plot maps and GeoJSON export for EU deforestation rules",
+      "qrCodesThatOpenAProductPage": "QR codes that open a product page for every batch",
+      "recordWhatEachFarmerIs": "Record what each farmer is paid and show buyers and consumers the price behind the product.",
       "thisArticleIsNotAvailable": "This article is not available."
     },
     "titles": {
-      "inaTraceMakeAgriculturalSupplyChains": "INATrace: Make agricultural supply chains transparent and fair"
+      "aboutInaTrace": "About INATrace",
+      "documents": "Documents",
+      "fromTheFarmToTheConsumer": "From the farm to the consumer, every step on record",
+      "inaTraceMakeAgriculturalSupplyChains": "INATrace: Make agricultural supply chains transparent and fair",
+      "knowledgeBlog": "Knowledge blog",
+      "legal": "Legal",
+      "onThisPage": "On this page",
+      "payFarmersFairly": "Pay farmers fairly",
+      "photos": "Photos",
+      "supportedBy": "Supported by",
+      "tellTheProductsStory": "Tell the product's story",
+      "traceEveryBatch": "Trace every batch",
+      "traceableFromFarmToShelf": "Traceable\nfrom farm\nto shelf.",
+      "whatInaTraceDoes": "What INATrace does"
     }
   },
   "settings": {

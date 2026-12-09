@@ -1,10 +1,11 @@
-import { Article } from "../layout";
+import { useTranslate } from "@refinedev/core";
+import { PolicyPage } from "../layout";
 
 /** `/s/terms-and-conditions` (TermsAndConditionsPageComponent) */
 export function TermsPage() {
+  const translate = useTranslate();
   return (
-    <Article>
-      <h2>Terms and conditions</h2>
+    <PolicyPage title={translate("public.buttons.termsAndConditions")} updated="2020-05-02">
       <p>
         These terms and conditions ("Terms", "Agreement") are an agreement between Website Operator ("Website Operator",
         "us", "we" or "our") and you ("User", "you" or "your"). This Agreement sets forth the general terms and
@@ -146,7 +147,6 @@ export function TermsPage() {
         If you would like to contact us to understand more about this Agreement or wish to contact us concerning any
         matter relating to it, you may send an email to <a href="mailto:info@af-coffee.com">info@af-coffee.com</a>
       </p>
-      <p>This document was last updated on May 2, 2020</p>
-    </Article>
+    </PolicyPage>
   );
 }

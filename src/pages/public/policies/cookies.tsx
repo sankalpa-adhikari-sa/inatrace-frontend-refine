@@ -1,16 +1,18 @@
+import { Settings2, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { CookieSettingsDialog } from "@/components/app/cookie-consent";
 import { Button } from "@/components/ui/button";
-import { Article } from "../layout";
+import { useTranslate } from "@refinedev/core";
+import { PolicyPage } from "../layout";
 
 /** `/s/cookies` (CookiesPageComponent) */
 export function CookiePolicyPage() {
+  const translate = useTranslate();
   const navigate = useNavigate();
   const [settings, setSettings] = useState(false);
   return (
-    <Article>
-      <h2>Cookie policy</h2>
+    <PolicyPage title={translate("public.buttons.cookiePolicy")} updated="2020-05-02">
       <p>
         This cookie policy ("Policy") describes what cookies are and how Website Operator ("Website Operator", "we",
         "us" or "our") uses them on the{" "}
@@ -98,16 +100,20 @@ export function CookiePolicyPage() {
         relating to our use of cookies, you may send an email to{" "}
         <a href="mailto:info@inatrace.org">info@inatrace.org</a>
       </p>
-      <p>This document was last updated on May 2, 2020</p>
-      <p className="flex flex-wrap gap-2">
-        <Button variant="outline" onClick={() => setSettings(true)}>
-          Cookie settings
-        </Button>
-        <Button variant="outline" onClick={() => navigate("/s/clear-cookies/ALL/null")}>
-          Delete all cookies
-        </Button>
-      </p>
+      <div className="not-prose mt-10 flex flex-col gap-4 rounded-2xl bg-neutral-50 p-6 ring-1 ring-neutral-200 sm:flex-row sm:items-center sm:justify-between">
+        <p className="mb-0! text-sm text-neutral-600">{translate("public.texts.manageCookies")}</p>
+        <div className="flex shrink-0 flex-wrap gap-2">
+          <Button variant="outline" className="h-10 rounded-full border-neutral-300 bg-white px-4 text-neutral-900 hover:bg-neutral-100 hover:text-neutral-900" onClick={() => setSettings(true)}>
+            <Settings2 aria-hidden />
+            {translate("public.buttons.cookieSettings")}
+          </Button>
+          <Button variant="outline" className="h-10 rounded-full border-neutral-300 bg-white px-4 text-neutral-900 hover:bg-neutral-100 hover:text-neutral-900" onClick={() => navigate("/s/clear-cookies/ALL/null")}>
+            <Trash2 aria-hidden />
+            {translate("public.buttons.deleteAllCookies")}
+          </Button>
+        </div>
+      </div>
       {settings && <CookieSettingsDialog onClose={() => setSettings(false)} />}
-    </Article>
+    </PolicyPage>
   );
 }

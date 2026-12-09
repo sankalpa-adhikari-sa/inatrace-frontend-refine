@@ -280,6 +280,18 @@ Deliberate differences from the original Angular frontend:
   - The page stays light when the app uses the dark theme.
   - The footer shows the producer's contact details and the current year.
   - The header and every chapter use the full width of wide screens, with larger tab labels.
+- The other public pages (landing page, policies, knowledge blog articles) share a new look and always stay
+  light, in the Blueberry Labs palette (charcoal, cream, lime): a floating charcoal header with a login
+  button, and a charcoal footer with the policies, the partners and "Back to top".
+  - The landing page opens with a large headline and the INATrace description over the network image, then
+    three cards on what INATrace does and a dark panel listing its main features, with "Read more" and login.
+  - The policies have an "On this page" list of their sections and links to the other policies; the cookie
+    policy's buttons are translated.
+  - A knowledge blog article shows its type over a large title, then the summary, date and reading time, and
+    the text across the full width. A YouTube video link becomes a player above the text that loads nothing from YouTube until it is
+    played (then from youtube-nocookie.com); other YouTube links stay a link. Image attachments (opened full
+    size in the page) and other files (type, size, Open and Download) each show as a grid or a list; the
+    reader's choice is remembered.
 - Long forms (company, facility, processing action, value chain, farmer / collector, product and QR label,
   processing order, bulk payment) list their sections in an "On this page" rail beside the form, or a sticky
   "Jump to" menu on narrower screens. Sections with errors are marked there, and each section can be linked
