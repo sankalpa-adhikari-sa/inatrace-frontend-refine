@@ -434,6 +434,7 @@
       "areYouSureYouWantToRemoveThe": "Sind Sie sicher, dass Sie die Wertschöpfungskette entfernen wollen? Die Bearbeitung dieser Wertschöpfungsketten wird nicht mehr funktionieren.",
       "cannotActivateCompany": "Unternehmen kann nicht aktiviert werden.",
       "cannotDeactivateCompany": "Unternehmen kann nicht deaktiviert werden.",
+      "enterTheCompleteEMail": "Unternehmensadministratoren: Geben Sie die vollständige E-Mail-Adresse eines aktiven Benutzers ein.",
       "listOfCompaniesTotal": "Liste der Unternehmen · {{total}} insgesamt",
       "mergeCompanyTo": "Unternehmen {{name}} zusammenführen mit:",
       "provideTheUrlLinksTo": "Geben Sie die URL-Links zu Ihren Social Media-Konten an (Facebook, Instagram, Twitter, YouTube, andere)",
@@ -506,6 +507,7 @@
       "userRemovedFromCompany": "Benutzer*in aus dem Unternehmen entfernt"
     },
     "placeholders": {
+      "completeEMailAddress": "Vollständige E-Mail-Adresse",
       "searchByNameOrE": "Nach Name oder E-Mail suchen…",
       "selectCompany": "Unternehmen auswählen"
     },
@@ -576,9 +578,12 @@
       }
     },
     "texts": {
+      "alreadyAMember": "{{name}} {{surname}} ist bereits Mitglied dieses Unternehmens.",
+      "noActiveUserWithThisEMail": "Kein aktiver Benutzer hat diese E-Mail-Adresse.",
       "noUsers": "Keine Benutzer",
       "onlyAdminsOfThisCompany": "Nur Administrator*innen dieses Unternehmens können diesen Tab öffnen.",
-      "selectAValueChainFirst": "Wählen Sie zuerst eine Wertschöpfungskette."
+      "selectAValueChainFirst": "Wählen Sie zuerst eine Wertschöpfungskette.",
+      "userFound": "Gefunden: {{name}} {{surname}}"
     },
     "titles": {
       "additionalAttributes": "Zusätzliche Eigenschaften",
@@ -1633,7 +1638,6 @@
         "totalAmount": "Gesamtbetrag",
         "totalAmountPaid": "Bezahlte Gesamtsumme",
         "totalPaid": "Gesamt bezahlt",
-        "wayOfPayment": "Zahlungsart",
         "womenOnly": "Nur Frauen",
         "womenPremium": "Women Premium"
       },
@@ -1822,15 +1826,17 @@
   },
   "userCustomers": {
     "buttons": {
-      "accept": "Akzeptieren",
       "add": "{{one}} hinzufügen",
       "addCollector": "Sammler*in hinzufügen",
+      "addPlotsToExistingFarmer": "Parzellen zum bestehenden Landwirt hinzufügen",
+      "createSeparateFarmer": "Separaten Landwirt anlegen",
       "exportFarmerData": "Daten der Landwirte exportieren",
       "import": "Importieren",
       "importFarmers": "Landwirte importieren",
-      "reject": "Ablehnen"
+      "skip": "Überspringen"
     },
     "descriptions": {
+      "chooseTheGeometryColumnFor": "Wählen Sie für jedes Tabellenblatt die Geometriespalte oder überspringen Sie ausdrücklich Blätter ohne Parzellen. Übersprungene Blätter werden nicht importiert.",
       "deleteCollectorConfirm": "Möchten Sie diese*n Sammler*in wirklich löschen?",
       "deleteFarmerConfirm": "Möchten Sie diese*n Landwirt*in wirklich löschen?",
       "listOfCollectorsTotal": "Liste der Sammler*innen · {{total}} insgesamt",
@@ -1845,6 +1851,7 @@
       "errorInCell": "Fehler in Zelle {{cellAddress}} –",
       "errorsInRow": "Fehler in Zeile",
       "genderIsRequired": "Geschlecht ist erforderlich",
+      "invalidGeoData": "Die Parzellengeometrie ist ungültig oder die GeoID konnte nicht aufgelöst werden",
       "productTypesAreRequired": "Produkttypen sind erforderlich",
       "theCellCannotBeEmpty": "Die Zelle darf nicht leer sein",
       "theProvidedValueInThe": "Der Wert in der Zelle ist ungültig",
@@ -1872,6 +1879,7 @@
       "organicCertifiedArea": "Bio-zertifizierte Fläche",
       "organicFarm": "Bio-Bauernhof",
       "phoneNumber": "Telefonnummer",
+      "skipThisSheet": "Dieses Tabellenblatt überspringen (Daten nicht importieren)",
       "smartPhone": "Smartphone",
       "spreadsheetOfFarmers": "Tabellenblatt der Landwirte",
       "startedTransitionToOrganic": "Beginn der Umstellung auf Bio",
@@ -1879,16 +1887,19 @@
       "userId": "User-ID"
     },
     "notifications": {
+      "chooseAnActionForEverySheet": "Wählen Sie vor dem Import für jedes Tabellenblatt eine Aktion.",
       "duplicatesFound": "Duplikate gefunden",
       "farmerSuccessfullyImported": "Landwirt erfolgreich importiert",
       "farmersSuccessfullyImported": "Landwirt*innen erfolgreich importiert",
       "importFailed": "Import fehlgeschlagen",
       "noFarmersImported": "Keine Landwirte importiert",
       "pleaseCheckTheDataOn": "Bitte prüfen Sie die Daten auf der Seite „Landwirt*innen“.",
-      "someDuplicateFarmersWithSame": "Es wurden doppelte Landwirt*innen mit gleichem Vornamen, Nachnamen und Dorf gefunden. Bitte nehmen Sie die Duplikate an oder lehnen Sie sie ab.",
+      "plotsAddedToTheExistingFarmer": "Parzellen wurden dem bestehenden Landwirt hinzugefügt.",
+      "someFarmersMayAlreadyExist": "Einige Landwirte sind möglicherweise bereits vorhanden. Wählen Sie für jeden eine Aktion.",
       "thereAreValidationErrorsIn": "Die bereitgestellte Tabelle mit den Landwirten enthält Validierungsfehler. Bitte überprüfen Sie diese unten."
     },
     "placeholders": {
+      "chooseAnAction": "Aktion auswählen",
       "enterAccountHoldersName": "Name des Kontoinhabers eingeben",
       "enterAccountNumber": "Kontonummer eingeben",
       "enterAdditionalInformation": "Zusätzliche Information eingeben",

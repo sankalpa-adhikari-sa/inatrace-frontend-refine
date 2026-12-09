@@ -23,7 +23,7 @@ export type ApiDefaultResponse = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
@@ -31,19 +31,17 @@ export type ApiDefaultResponse = {
   /**
    * Response body for successful responses.
    */
-  data?: {
-    [key: string]: unknown;
-  };
+  data?: unknown;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Optional details for validation error responses.
- */
 export type ApiValidationErrorDetails = {
   className?: string;
   fieldErrors?: {
@@ -70,9 +68,6 @@ export type ApiAdminUserUpdate = {
   id?: number;
 };
 
-/**
- * location address
- */
 export type ApiAddress = {
   /**
    * address
@@ -122,12 +117,12 @@ export type ApiAddress = {
    * Honduras department name
    */
   hondurasDepartment?: string;
+  /**
+   * country
+   */
   country?: ApiCountry;
 };
 
-/**
- * country
- */
 export type ApiCountry = {
   /**
    * Db id.
@@ -164,15 +159,21 @@ export type ApiFinalProduct = {
    * Description of final product
    */
   description?: string;
+  /**
+   * The Product that this final product belongs
+   */
   product?: ApiProductBase;
+  /**
+   * Measurement unit type of final product
+   */
   measurementUnitType?: ApiMeasureUnitType;
   labels?: Array<ApiProductLabelBase>;
 };
 
-/**
- * origin - farmer location
- */
 export type ApiLocation = {
+  /**
+   * location address
+   */
   address?: ApiAddress;
   /**
    * location latitude
@@ -192,9 +193,6 @@ export type ApiLocation = {
   pinName?: string;
 };
 
-/**
- * Measurement unit type of final product
- */
 export type ApiMeasureUnitType = {
   /**
    * Entity id
@@ -212,12 +210,12 @@ export type ApiMeasureUnitType = {
    * the weight of the measurement unit type
    */
   weight?: number;
+  /**
+   * the underlying measurement unit type
+   */
   underlyingMeasurementUnitType?: ApiMeasureUnitType;
 };
 
-/**
- * The Product that this final product belongs
- */
 export type ApiProductBase = {
   /**
    * Entity id
@@ -231,6 +229,9 @@ export type ApiProductBase = {
    * product description
    */
   description?: string;
+  /**
+   * origin - text and location
+   */
   origin?: ApiProductOrigin;
 };
 
@@ -261,9 +262,6 @@ export type ApiProductLabelBase = {
   language?: 'EN' | 'DE' | 'RW' | 'ES';
 };
 
-/**
- * origin - text and location
- */
 export type ApiProductOrigin = {
   /**
    * origin - text and quantity input - Briefly describe where the product or its ingredients are produced
@@ -275,9 +273,6 @@ export type ApiProductOrigin = {
   locations?: Array<ApiLocation>;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiBaseEntity = {
   /**
    * Entity id
@@ -292,22 +287,25 @@ export type ApiResponseApiBaseEntity = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiBaseEntity;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * batch photo
- */
 export type ApiDocument = {
   /**
    * Entity id
@@ -356,6 +354,9 @@ export type ApiProductLabelBatch = {
    * batch farming location
    */
   locations?: Array<ApiLocation>;
+  /**
+   * batch photo
+   */
   photo?: ApiDocument;
   /**
    * enable authenticity check
@@ -367,9 +368,6 @@ export type ApiProductLabelBatch = {
   traceOrigin?: boolean;
 };
 
-/**
- * B2C settings
- */
 export type ApiBusinessToCustomerSettings = {
   /**
    * Entity id
@@ -439,12 +437,12 @@ export type ApiProductLabel = {
    * Fields
    */
   fields?: Array<ApiProductLabelField>;
+  /**
+   * B2C settings
+   */
   businessToCustomerSettings?: ApiBusinessToCustomerSettings;
 };
 
-/**
- * Fields
- */
 export type ApiProductLabelField = {
   /**
    * Field name in Product
@@ -489,13 +487,13 @@ export type ApiProductLabelCompanyDocument = {
    * link
    */
   link?: string;
+  /**
+   * document
+   */
   document?: ApiDocument;
   active?: boolean;
 };
 
-/**
- * company certifications
- */
 export type ApiCertification = {
   /**
    * Entity id
@@ -505,6 +503,9 @@ export type ApiCertification = {
    * certification type
    */
   type?: string;
+  /**
+   * certificate for this standard
+   */
   certificate?: ApiDocument;
   /**
    * description of this standard and certification
@@ -516,9 +517,6 @@ export type ApiCertification = {
   validity?: string;
 };
 
-/**
- * company
- */
 export type ApiCompany = {
   /**
    * Entity id
@@ -532,6 +530,9 @@ export type ApiCompany = {
    * company abbreviation
    */
   abbreviation?: string;
+  /**
+   * headquarters
+   */
   headquarters?: ApiAddress;
   /**
    * about the company
@@ -567,6 +568,9 @@ export type ApiCompany = {
   mediaLinks?: {
     [key: string]: string;
   };
+  /**
+   * high-resolution logo of the company (jpeg, jpg, png)
+   */
   logo?: ApiDocument;
   /**
    * interview
@@ -584,6 +588,9 @@ export type ApiCompany = {
    * company value chains
    */
   valueChains?: Array<ApiValueChain>;
+  /**
+   * Preferred currency of the company
+   */
   currency?: ApiCurrencyType;
   /**
    * Is company allowed to export orders to Beyco platform
@@ -591,9 +598,6 @@ export type ApiCompany = {
   allowBeycoIntegration?: boolean;
 };
 
-/**
- * company documents
- */
 export type ApiCompanyDocument = {
   /**
    * Entity id
@@ -623,12 +627,12 @@ export type ApiCompanyDocument = {
    * link
    */
   link?: string;
+  /**
+   * document
+   */
   document?: ApiDocument;
 };
 
-/**
- * Preferred currency of the company
- */
 export type ApiCurrencyType = {
   /**
    * Entity id
@@ -645,9 +649,6 @@ export type ApiCurrencyType = {
   enabled?: boolean;
 };
 
-/**
- * List of supported facility types. Omit on update to preserve associations; send an empty list to clear them.
- */
 export type ApiFacilityType = {
   /**
    * Entity id
@@ -663,9 +664,6 @@ export type ApiFacilityType = {
   label: string;
 };
 
-/**
- * process
- */
 export type ApiProcess = {
   /**
    * production description - Briefly describe your production process
@@ -673,9 +671,6 @@ export type ApiProcess = {
   production?: string;
 };
 
-/**
- * List of supported processing evidence fields. Omit on update to preserve associations; send an empty list to clear them.
- */
 export type ApiProcessingEvidenceField = {
   /**
    * Entity id
@@ -707,9 +702,6 @@ export type ApiProcessingEvidenceField = {
   translations?: Array<ApiProcessingEvidenceFieldTranslation>;
 };
 
-/**
- * Processing evidence field translations
- */
 export type ApiProcessingEvidenceFieldTranslation = {
   id?: number;
   /**
@@ -722,9 +714,6 @@ export type ApiProcessingEvidenceFieldTranslation = {
   language?: 'EN' | 'DE' | 'RW' | 'ES';
 };
 
-/**
- * List of supported processing evidence types. Omit on update to preserve associations; send an empty list to clear them.
- */
 export type ApiProcessingEvidenceType = {
   /**
    * Entity id
@@ -772,9 +761,6 @@ export type ApiProcessingEvidenceType = {
   translations?: Array<ApiProcessingEvidenceTypeTranslation>;
 };
 
-/**
- * Translations for processing evidence type
- */
 export type ApiProcessingEvidenceTypeTranslation = {
   /**
    * Entity id
@@ -790,9 +776,6 @@ export type ApiProcessingEvidenceTypeTranslation = {
   language?: 'EN' | 'DE' | 'RW' | 'ES';
 };
 
-/**
- * Product journey path
- */
 export type ApiProductJourneyMarker = {
   latitude?: number;
   longitude?: number;
@@ -811,13 +794,37 @@ export type ApiProductLabelContent = {
    * product description
    */
   description?: string;
+  /**
+   * origin - text and location
+   */
   origin?: ApiProductOrigin;
+  /**
+   * high-resolution photo of the product (jpeg, jpg, png), 72dpi and 1200x2000px recommended
+   */
   photo?: ApiDocument;
+  /**
+   * process
+   */
   process?: ApiProcess;
+  /**
+   * social responsibility
+   */
   responsibility?: ApiResponsibility;
+  /**
+   * environmental sustainability
+   */
   sustainability?: ApiSustainability;
+  /**
+   * settings
+   */
   settings?: ApiProductSettings;
+  /**
+   * B2C settings
+   */
   businessToCustomerSettings?: ApiBusinessToCustomerSettings;
+  /**
+   * company
+   */
   company?: ApiCompany;
   /**
    * label id
@@ -829,9 +836,6 @@ export type ApiProductLabelContent = {
   journeyMarkers?: Array<ApiProductJourneyMarker>;
 };
 
-/**
- * settings
- */
 export type ApiProductSettings = {
   /**
    * cost breakdown
@@ -843,6 +847,9 @@ export type ApiProductSettings = {
   pricingTransparency?: {
     [key: string]: number;
   };
+  /**
+   * increase in income - document
+   */
   incomeIncreaseDocument?: ApiDocument;
   /**
    * increase in income - description
@@ -866,9 +873,6 @@ export type ApiProductSettings = {
   termsOfUseText?: string;
 };
 
-/**
- * Selected product type
- */
 export type ApiProductType = {
   /**
    * Entity id
@@ -901,9 +905,6 @@ export type ApiProductTypeTranslation = {
   language?: 'EN' | 'DE' | 'RW' | 'ES';
 };
 
-/**
- * social responsibility
- */
 export type ApiResponsibility = {
   /**
    * labor policies - Briefly describe labor policies you have in place in your company
@@ -911,9 +912,6 @@ export type ApiResponsibility = {
   laborPolicies?: string;
 };
 
-/**
- * List of supported semi-products. Omit on update to preserve associations; send an empty list to clear them.
- */
 export type ApiSemiProduct = {
   /**
    * Entity id
@@ -923,8 +921,8 @@ export type ApiSemiProduct = {
   description?: string;
   measurementUnitType?: ApiMeasureUnitType;
   translations?: Array<ApiSemiProductTranslation>;
-  sku?: boolean;
   buyable?: boolean;
+  sku?: boolean;
   skuendCustomer?: boolean;
 };
 
@@ -947,9 +945,6 @@ export type ApiSemiProductTranslation = {
   language?: 'EN' | 'DE' | 'RW' | 'ES';
 };
 
-/**
- * environmental sustainability
- */
 export type ApiSustainability = {
   /**
    * environmentally friendly production, max 1000 chars
@@ -965,9 +960,6 @@ export type ApiSustainability = {
   co2Footprint?: string;
 };
 
-/**
- * company value chains
- */
 export type ApiValueChain = {
   /**
    * Entity id
@@ -1005,6 +997,9 @@ export type ApiValueChain = {
    * List of supported semi-products. Omit on update to preserve associations; send an empty list to clear them.
    */
   semiProducts?: Array<ApiSemiProduct>;
+  /**
+   * Selected product type
+   */
   productType?: ApiProductType;
 };
 
@@ -1043,9 +1038,6 @@ export type ApiKnowledgeBlog = {
   documents?: Array<ApiDocument>;
 };
 
-/**
- * associated company
- */
 export type ApiCompanyListResponse = {
   /**
    * Entity id
@@ -1078,13 +1070,37 @@ export type ApiProduct = {
    * product description
    */
   description?: string;
+  /**
+   * origin - text and location
+   */
   origin?: ApiProductOrigin;
+  /**
+   * high-resolution photo of the product (jpeg, jpg, png), 72dpi and 1200x2000px recommended
+   */
   photo?: ApiDocument;
+  /**
+   * process
+   */
   process?: ApiProcess;
+  /**
+   * social responsibility
+   */
   responsibility?: ApiResponsibility;
+  /**
+   * environmental sustainability
+   */
   sustainability?: ApiSustainability;
+  /**
+   * settings
+   */
   settings?: ApiProductSettings;
+  /**
+   * B2C settings
+   */
   businessToCustomerSettings?: ApiBusinessToCustomerSettings;
+  /**
+   * company
+   */
   company?: ApiCompany;
   /**
    * associated companies
@@ -1094,6 +1110,9 @@ export type ApiProduct = {
    * labels
    */
   labels?: Array<ApiProductLabelValues>;
+  /**
+   * Value chain
+   */
   valueChain?: ApiValueChain;
   /**
    * Data sharing agreements
@@ -1105,10 +1124,10 @@ export type ApiProduct = {
   journeyMarkers?: Array<ApiProductJourneyMarker>;
 };
 
-/**
- * associated companies
- */
 export type ApiProductCompany = {
+  /**
+   * associated company
+   */
   company?: ApiCompanyListResponse;
   /**
    * associated company type
@@ -1116,9 +1135,6 @@ export type ApiProductCompany = {
   type?: 'BUYER' | 'IMPORTER' | 'EXPORTER' | 'OWNER' | 'PRODUCER' | 'ASSOCIATION' | 'PROCESSOR' | 'TRADER' | 'ROASTER';
 };
 
-/**
- * Data sharing agreements
- */
 export type ApiProductDataSharingAgreement = {
   /**
    * Entity id
@@ -1128,12 +1144,12 @@ export type ApiProductDataSharingAgreement = {
    * Description of this document
    */
   description?: string;
+  /**
+   * Document attached to the product
+   */
   document?: ApiDocument;
 };
 
-/**
- * Fields
- */
 export type ApiProductLabelFieldValue = {
   /**
    * Field name in Product
@@ -1146,14 +1162,9 @@ export type ApiProductLabelFieldValue = {
   /**
    * Field value in Product
    */
-  value?: {
-    [key: string]: unknown;
-  };
+  value?: unknown;
 };
 
-/**
- * labels
- */
 export type ApiProductLabelValues = {
   /**
    * Entity id
@@ -1185,9 +1196,6 @@ export type ApiProductLabelValues = {
   fields?: Array<ApiProductLabelFieldValue>;
 };
 
-/**
- * Bank information
- */
 export type ApiBankInformation = {
   /**
    * Account holder name
@@ -1207,9 +1215,6 @@ export type ApiBankInformation = {
   additionalInformation?: string;
 };
 
-/**
- * Farm information
- */
 export type ApiFarmInformation = {
   /**
    * Area unit
@@ -1237,10 +1242,10 @@ export type ApiFarmInformation = {
   startTransitionToOrganic?: string;
 };
 
-/**
- * List of plant information
- */
 export type ApiFarmPlantInformation = {
+  /**
+   * Product type
+   */
   productType?: ApiProductType;
   /**
    * Area cultivated with plant (ha)
@@ -1252,9 +1257,6 @@ export type ApiFarmPlantInformation = {
   numberOfPlants?: number;
 };
 
-/**
- * Plots in possession of the user customer (only applicable for type FARMER)
- */
 export type ApiPlot = {
   /**
    * Entity id
@@ -1264,6 +1266,9 @@ export type ApiPlot = {
    * Plot name
    */
   plotName?: string;
+  /**
+   * Product type of this plot
+   */
   crop?: ApiProductType;
   /**
    * Number of plants
@@ -1299,9 +1304,6 @@ export type ApiPlot = {
   farmerId?: number;
 };
 
-/**
- * The list of coordinates of the plot
- */
 export type ApiPlotCoordinate = {
   /**
    * Entity id
@@ -1354,12 +1356,21 @@ export type ApiUserCustomer = {
    * Has smartphone
    */
   hasSmartphone?: boolean;
+  /**
+   * Location
+   */
   location?: ApiUserCustomerLocation;
   /**
    * Gender
    */
   gender?: 'FEMALE' | 'MALE' | 'N_A' | 'DIVERSE';
+  /**
+   * Bank information
+   */
   bank?: ApiBankInformation;
+  /**
+   * Farm information
+   */
   farm?: ApiFarmInformation;
   /**
    * List of associations
@@ -1383,27 +1394,33 @@ export type ApiUserCustomer = {
   plots?: Array<ApiPlot>;
 };
 
-/**
- * List of associations
- */
 export type ApiUserCustomerAssociation = {
   /**
    * Entity id
    */
   id?: number;
+  /**
+   * User customer
+   */
   userCustomer?: ApiUserCustomer;
+  /**
+   * Company
+   */
   company?: ApiCompany;
 };
 
-/**
- * List of cooperatives
- */
 export type ApiUserCustomerCooperative = {
   /**
    * Entity id
    */
   id?: number;
+  /**
+   * User customer
+   */
   userCustomer?: ApiUserCustomer;
+  /**
+   * Company
+   */
   company?: ApiCompany;
   /**
    * User customer type (collector, farmer)
@@ -1411,10 +1428,10 @@ export type ApiUserCustomerCooperative = {
   userCustomerType?: 'COLLECTOR' | 'FARMER';
 };
 
-/**
- * Location
- */
 export type ApiUserCustomerLocation = {
+  /**
+   * location address
+   */
   address?: ApiAddress;
   /**
    * location latitude
@@ -1442,16 +1459,22 @@ export type ApiResponseApiUserCustomer = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiUserCustomer;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -1468,6 +1491,9 @@ export type ApiCompanyUpdate = {
    * company abbreviation
    */
   abbreviation?: string;
+  /**
+   * headquarters
+   */
   headquarters?: ApiAddress;
   /**
    * about the company
@@ -1503,6 +1529,9 @@ export type ApiCompanyUpdate = {
   mediaLinks?: {
     [key: string]: string;
   };
+  /**
+   * high-resolution logo of the company (jpeg, jpg, png)
+   */
   logo?: ApiDocument;
   /**
    * interview
@@ -1520,6 +1549,9 @@ export type ApiCompanyUpdate = {
    * company value chains
    */
   valueChains?: Array<ApiValueChain>;
+  /**
+   * Preferred currency of the company
+   */
   currency?: ApiCurrencyType;
   /**
    * Is company allowed to export orders to Beyco platform
@@ -1568,12 +1600,12 @@ export type ApiCompanyCustomer = {
    * Email
    */
   email?: string;
+  /**
+   * Location
+   */
   location?: ApiGeoAddress;
 };
 
-/**
- * Location
- */
 export type ApiGeoAddress = {
   /**
    * address
@@ -1623,6 +1655,9 @@ export type ApiGeoAddress = {
    * Honduras department name
    */
   hondurasDepartment?: string;
+  /**
+   * country
+   */
   country?: ApiCountry;
   /**
    * location latitude
@@ -1641,22 +1676,25 @@ export type ApiResponseApiCompanyCustomer = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiCompanyCustomer;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Activity proofs
- */
 export type ApiActivityProof = {
   /**
    * Entity id
@@ -1674,12 +1712,12 @@ export type ApiActivityProof = {
    * The type of the activity proof
    */
   type?: string;
+  /**
+   * The attached document reference of the activity proof
+   */
   document?: ApiDocument;
 };
 
-/**
- * Company that receives the payment
- */
 export type ApiCompanyBase = {
   /**
    * Entity id
@@ -1693,6 +1731,9 @@ export type ApiCompanyBase = {
    * company abbreviation
    */
   abbreviation?: string;
+  /**
+   * headquarters
+   */
   headquarters?: ApiAddress;
   /**
    * about the company
@@ -1730,9 +1771,6 @@ export type ApiCompanyBase = {
   };
 };
 
-/**
- * Source facility
- */
 export type ApiFacility = {
   /**
    * Entity id
@@ -1778,8 +1816,17 @@ export type ApiFacility = {
    * Enable form control 'Price determined later'
    */
   displayPriceDeterminedLater?: boolean;
+  /**
+   * Facility location
+   */
   facilityLocation?: ApiFacilityLocation;
+  /**
+   * Facility company
+   */
   company?: ApiCompanyBase;
+  /**
+   * Facility type
+   */
   facilityType?: ApiFacilityType;
   /**
    * List of semi product IDs for this facility. Omit on update to preserve associations; send an empty list to clear them.
@@ -1800,10 +1847,10 @@ export type ApiFacility = {
   deactivated?: boolean;
 };
 
-/**
- * Facility location
- */
 export type ApiFacilityLocation = {
+  /**
+   * location address
+   */
   address?: ApiAddress;
   /**
    * location latitude
@@ -1824,9 +1871,6 @@ export type ApiFacilityLocation = {
   publiclyVisible?: boolean;
 };
 
-/**
- * List of facility translations
- */
 export type ApiFacilityTranslation = {
   /**
    * Facility name
@@ -1838,9 +1882,6 @@ export type ApiFacilityTranslation = {
   language?: 'EN' | 'DE' | 'RW' | 'ES';
 };
 
-/**
- * Payments for stock order
- */
 export type ApiPayment = {
   /**
    * Entity id
@@ -1850,7 +1891,13 @@ export type ApiPayment = {
    * Last updated timestamp
    */
   updatedTimestamp?: string;
+  /**
+   * Payment created by user
+   */
   createdBy?: ApiUser;
+  /**
+   * Payment updated by user
+   */
   updatedBy?: ApiUser;
   /**
    * Payment type
@@ -1876,6 +1923,9 @@ export type ApiPayment = {
    * Payment total amount
    */
   totalPaid?: number;
+  /**
+   * Stock order related to the payment
+   */
   stockOrder?: ApiStockOrder;
   /**
    * Recipient type
@@ -1885,6 +1935,9 @@ export type ApiPayment = {
    * Receipt number
    */
   receiptNumber?: string;
+  /**
+   * Receipt document
+   */
   receiptDocument?: ApiDocument;
   /**
    * Receipt document type
@@ -1898,6 +1951,9 @@ export type ApiPayment = {
    * Payment status
    */
   paymentStatus?: 'UNCONFIRMED' | 'CONFIRMED';
+  /**
+   * User who confirmed the payment
+   */
   paymentConfirmedByUser?: ApiUser;
   /**
    * Payment time confirmation
@@ -1915,15 +1971,24 @@ export type ApiPayment = {
    * Production date
    */
   productionDate?: string;
+  /**
+   * Paying company
+   */
   payingCompany?: ApiCompany;
+  /**
+   * Company that receives the payment
+   */
   recipientCompany?: ApiCompanyBase;
+  /**
+   * User customer that receives the payment (farmer)
+   */
   recipientUserCustomer?: ApiUserCustomer;
+  /**
+   * Representative of the user customer that receives the payment (collector)
+   */
   representativeOfRecipientUserCustomer?: ApiUserCustomer;
 };
 
-/**
- * Processing action
- */
 export type ApiProcessingAction = {
   /**
    * Entity id
@@ -1961,13 +2026,25 @@ export type ApiProcessingAction = {
    * Processing action public timeline location
    */
   publicTimelineLocation?: string;
+  /**
+   * Processing action company
+   */
   company?: ApiCompanyBase;
+  /**
+   * Processing action input semi product
+   */
   inputSemiProduct?: ApiSemiProduct;
   /**
    * List of supported output semi-products
    */
   outputSemiProducts?: Array<ApiProcessingActionOutputSemiProduct>;
+  /**
+   * The input Final product
+   */
   inputFinalProduct?: ApiFinalProduct;
+  /**
+   * The output final product
+   */
   outputFinalProduct?: ApiFinalProduct;
   /**
    * Processing action repacked outputs when using output final product
@@ -1977,6 +2054,9 @@ export type ApiProcessingAction = {
    * Processing action maximum output weight when repacked outputs for final product is set to 'true'
    */
   maxOutputWeight?: number;
+  /**
+   * The Final product for which the QR code tag will be generated (used with action type GENERATE_QR_CODE)
+   */
   qrCodeForFinalProduct?: ApiFinalProduct;
   /**
    * Processing action type
@@ -2012,9 +2092,6 @@ export type ApiProcessingAction = {
   translations?: Array<ApiProcessingActionTranslation>;
 };
 
-/**
- * List of supported output semi-products
- */
 export type ApiProcessingActionOutputSemiProduct = {
   /**
    * Entity id
@@ -2032,14 +2109,11 @@ export type ApiProcessingActionOutputSemiProduct = {
    * Maximum output weight when repacked outputs
    */
   maxOutputWeight?: number;
-  sku?: boolean;
   buyable?: boolean;
+  sku?: boolean;
   skuendCustomer?: boolean;
 };
 
-/**
- * Processing action translations
- */
 export type ApiProcessingActionTranslation = {
   /**
    * Processing action name
@@ -2055,9 +2129,6 @@ export type ApiProcessingActionTranslation = {
   language?: 'EN' | 'DE' | 'RW' | 'ES';
 };
 
-/**
- * The processing order that created this stock order
- */
 export type ApiProcessingOrder = {
   /**
    * Entity id
@@ -2071,6 +2142,9 @@ export type ApiProcessingOrder = {
    * Timestamp indicates when processing order have been created
    */
   creationTimestamp?: string;
+  /**
+   * Processing action
+   */
   processingAction?: ApiProcessingAction;
   /**
    * Processing date
@@ -2086,9 +2160,6 @@ export type ApiProcessingOrder = {
   targetStockOrders?: Array<ApiStockOrder>;
 };
 
-/**
- * The produrct order that triggered creation of this stock order
- */
 export type ApiProductOrder = {
   /**
    * Entity id
@@ -2102,11 +2173,17 @@ export type ApiProductOrder = {
    * Timestamp indicates when product order have been updated
    */
   updateTimestamp?: string;
+  /**
+   * Facility to which this order is order is ordered
+   */
   facility?: ApiFacility;
   /**
    * The delivery deadline of this order
    */
   deliveryDeadline?: string;
+  /**
+   * The company customer for whom this order is placed
+   */
   customer?: ApiCompanyCustomer;
   /**
    * Require only women's coffee
@@ -2122,9 +2199,6 @@ export type ApiProductOrder = {
   items?: Array<ApiStockOrder>;
 };
 
-/**
- * Source stock order
- */
 export type ApiStockOrder = {
   /**
    * Entity id
@@ -2142,14 +2216,29 @@ export type ApiStockOrder = {
    * Timestamp indicates when stock order have been updated
    */
   updateTimestamp?: string;
+  /**
+   * User that has created StockOrder
+   */
   createdBy?: ApiUser;
+  /**
+   * User that has last updated StockOrder
+   */
   updatedBy?: ApiUser;
   /**
    * ID of the user who has created the stock order
    */
   creatorId?: number;
+  /**
+   * Representative of producer user customer. E.g. collector.
+   */
   representativeOfProducerUserCustomer?: ApiUserCustomer;
+  /**
+   * Id of the person who has produced the entry.
+   */
   producerUserCustomer?: ApiUserCustomer;
+  /**
+   * Production location
+   */
   productionLocation?: ApiStockOrderLocation;
   /**
    * Activity proofs
@@ -2167,14 +2256,29 @@ export type ApiStockOrder = {
    * Other processing evidence documents - evidence types that can be provided but are not mandatory
    */
   otherEvidenceDocuments?: Array<ApiStockOrderEvidenceTypeValue>;
+  /**
+   * Semi product
+   */
   semiProduct?: ApiSemiProduct;
   /**
    * Option to determine price later after taking delivery
    */
   priceDeterminedLater?: boolean;
+  /**
+   * Final product
+   */
   finalProduct?: ApiFinalProduct;
+  /**
+   * Facility
+   */
   facility?: ApiFacility;
+  /**
+   * Company
+   */
   company?: ApiCompany;
+  /**
+   * Measurement unit
+   */
   measureUnitType?: ApiMeasureUnitType;
   /**
    * Total quantity
@@ -2208,11 +2312,17 @@ export type ApiStockOrder = {
    * Delivery time
    */
   deliveryTime?: string;
+  /**
+   * The produrct order that triggered creation of this stock order
+   */
   productOrder?: ApiProductOrder;
   /**
    * User entered Order ID when placing Quote order
    */
   orderId?: string;
+  /**
+   * The processing order that created this stock order
+   */
   processingOrder?: ApiProcessingOrder;
   /**
    * Price per unit
@@ -2262,8 +2372,17 @@ export type ApiStockOrder = {
    * SAC number
    */
   sacNumber?: number;
+  /**
+   * Quote facility
+   */
   quoteFacility?: ApiFacility;
+  /**
+   * Quote company
+   */
   quoteCompany?: ApiCompany;
+  /**
+   * The company customer for whom the stock order is created
+   */
   consumerCompanyCustomer?: ApiCompanyCustomer;
   /**
    * Price per unit for end customer
@@ -2293,6 +2412,9 @@ export type ApiStockOrder = {
    * Generated UUID tag for this stock order QR code
    */
   qrCodeTag?: string;
+  /**
+   * The final product for which the QR code tag is generated
+   */
   qrCodeTagFinalProduct?: ApiFinalProduct;
   /**
    * Payments for stock order
@@ -2307,9 +2429,6 @@ export type ApiStockOrder = {
   openOrder?: boolean;
 };
 
-/**
- * Processing evidence fields stored values for this stock order
- */
 export type ApiStockOrderEvidenceFieldValue = {
   /**
    * Entity id
@@ -2345,9 +2464,6 @@ export type ApiStockOrderEvidenceFieldValue = {
   dateValue?: string;
 };
 
-/**
- * Other processing evidence documents - evidence types that can be provided but are not mandatory
- */
 export type ApiStockOrderEvidenceTypeValue = {
   /**
    * The id of the Processing evidence type from the codebook
@@ -2365,17 +2481,20 @@ export type ApiStockOrderEvidenceTypeValue = {
    * The date of the document upload
    */
   date?: string;
+  /**
+   * The attached document reference of the processing evidence
+   */
   document?: ApiDocument;
 };
 
-/**
- * Production location
- */
 export type ApiStockOrderLocation = {
   /**
    * Entity id
    */
   id?: number;
+  /**
+   * Location address
+   */
   address?: ApiAddress;
   /**
    * Location latitude
@@ -2400,15 +2519,33 @@ export type ApiTransaction = {
    * Entity id
    */
   id?: number;
+  /**
+   * Company that is part of the transaction
+   */
   company?: ApiCompany;
   /**
    * Initiator user ID
    */
   initiationUserId?: number;
+  /**
+   * Source stock order
+   */
   sourceStockOrder?: ApiStockOrder;
+  /**
+   * Target stock order
+   */
   targetStockOrder?: ApiStockOrder;
+  /**
+   * Semi product
+   */
   semiProduct?: ApiSemiProduct;
+  /**
+   * Final product
+   */
   finalProduct?: ApiFinalProduct;
+  /**
+   * Source facility
+   */
   sourceFacility?: ApiFacility;
   /**
    * Is order of type processing
@@ -2422,6 +2559,9 @@ export type ApiTransaction = {
    * Shipment ID
    */
   shipmentId?: number;
+  /**
+   * Input measurement unit type
+   */
   inputMeasureUnitType?: ApiMeasureUnitType;
   /**
    * Input quantity
@@ -2445,9 +2585,6 @@ export type ApiTransaction = {
   rejectComment?: string;
 };
 
-/**
- * User who confirmed the payment
- */
 export type ApiUser = {
   /**
    * Entity id
@@ -2477,6 +2614,29 @@ export type ApiUser = {
    * language
    */
   language?: 'EN' | 'DE' | 'RW' | 'ES';
+};
+
+export type ApiError = {
+  /**
+   * Response status. OK for successful reponses.
+   */
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  /**
+   * Simple message to explain client developers the reason for error.
+   */
+  errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
+  data?: unknown;
+  /**
+   * Optional details for unexpected error responses.
+   */
+  errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
+  validationErrorDetails?: ApiValidationErrorDetails;
 };
 
 export type ApiResetPasswordRequest = {
@@ -2635,9 +2795,6 @@ export type ApiProcessingPerformanceRequestEvidenceField = {
   numericValue?: number;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiProcessingPerformanceTotal = {
   unitType?: 'DAY' | 'WEEK' | 'MONTH' | 'YEAR';
   measureUnitType?: ApiMeasureUnitType;
@@ -2659,16 +2816,22 @@ export type ApiResponseApiProcessingPerformanceTotal = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiProcessingPerformanceTotal;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -2679,27 +2842,36 @@ export type ApiResponseApiPlot = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPlot;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
 export type ApiUserCustomerImportColumnValidationError = {
   cellAddress?: string;
-  errorType?: 'INCORRECT_TYPE' | 'REQUIRED' | 'INVALID_VALUE';
+  errorType?: 'INCORRECT_TYPE' | 'REQUIRED' | 'INVALID_VALUE' | 'INVALID_GEODATA';
 };
 
 export type ApiUserCustomerImportResponse = {
   successful?: number;
   duplicates?: Array<ApiUserCustomer>;
+  unresolvedKoboSheets?: {
+    [key: string]: Array<string>;
+  };
   validationErrors?: Array<ApiUserCustomerImportRowValidationError>;
 };
 
@@ -2734,16 +2906,22 @@ export type ApiResponseApiDocument = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiDocument;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -2767,11 +2945,17 @@ export type ApiPurchaseOrder = {
    * Timestamp indicates when purchase order have been updated
    */
   updateTimestamp?: string;
+  /**
+   * User that has created PurchaseOrder
+   */
   createdBy?: ApiUser;
   /**
    * ID of the user who has created the stock order
    */
   creatorId?: number;
+  /**
+   * User that has last updated PurchaseOrder
+   */
   updatedBy?: ApiUser;
   /**
    * Delivery date
@@ -2785,12 +2969,18 @@ export type ApiPurchaseOrder = {
    * Currency
    */
   currency?: string;
+  /**
+   * Representative of producer user customer. E.g. collector.
+   */
   representativeOfProducerUserCustomer?: ApiUserCustomer;
   farmers?: Array<ApiPurchaseOrderFarmer>;
   /**
    * Preferred way of payment
    */
   preferredWayOfPayment?: 'CASH' | 'CASH_VIA_COLLECTOR' | 'BANK_TRANSFER' | 'CHEQUE' | 'OFFSETTING' | 'UNKNOWN';
+  /**
+   * Facility
+   */
   facility?: ApiFacility;
   /**
    * Activity proofs
@@ -2807,7 +2997,13 @@ export type ApiPurchaseOrderFarmer = {
    * Purchase order identifier
    */
   identifier?: string;
+  /**
+   * Id of the person who has produced the entry.
+   */
   producerUserCustomer?: ApiUserCustomer;
+  /**
+   * Semi product
+   */
   semiProduct?: ApiSemiProduct;
   /**
    * Total quantity
@@ -2866,16 +3062,22 @@ export type ApiResponseApiPurchaseOrder = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPurchaseOrder;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -2884,6 +3086,9 @@ export type ApiBulkPayment = {
    * Entity id
    */
   id?: number;
+  /**
+   * Bulk payment created by
+   */
   createdBy?: ApiUser;
   /**
    * Creation timestamp
@@ -2897,6 +3102,9 @@ export type ApiBulkPayment = {
    * Formal creation date
    */
   formalCreationTime?: string;
+  /**
+   * Company that pays for the bulk payment
+   */
   payingCompany?: ApiCompany;
   /**
    * Bulk payment drescription
@@ -2932,9 +3140,6 @@ export type ApiBulkPayment = {
   additionalProofs?: Array<ApiActivityProof>;
 };
 
-/**
- * Coffee description fields
- */
 export type ApiBeycoCoffee = {
   /**
    * Internal LOT number or name of coffee
@@ -3006,9 +3211,6 @@ export type ApiBeycoCoffee = {
   unit?: 'Kg' | 'Mg' | 'Bag25' | 'Bag30' | 'Bag35' | 'Bag46' | 'Bag50' | 'Bag59' | 'Bag60' | 'Bag69' | 'Bag70' | 'Bag1000';
 };
 
-/**
- * Certificates of coffee beans
- */
 export type ApiBeycoCoffeeCertificate = {
   /**
    * Certificate of coffee beans
@@ -3016,9 +3218,6 @@ export type ApiBeycoCoffeeCertificate = {
   type?: 'Ra' | 'Fairtrade' | 'Organic' | 'Practices' | 'FourC';
 };
 
-/**
- * Grades of coffee beans
- */
 export type ApiBeycoCoffeeGrade = {
   /**
    * Grade of coffee beans
@@ -3026,9 +3225,6 @@ export type ApiBeycoCoffeeGrade = {
   type?: 'Na' | 'Grade1' | 'Grade2' | 'Grade3' | 'Grade4' | 'Grade5' | 'Aa' | 'A' | 'Ab' | 'B' | 'C' | 'Pb' | 'X' | 'E' | 'Psc' | 'Y1' | 'Y2' | 'T' | 'HgHb' | 'ShgShb' | 'Other';
 };
 
-/**
- * Quality of coffee beans
- */
 export type ApiBeycoCoffeeQuality = {
   /**
    * Quality of coffee beans
@@ -3036,9 +3232,6 @@ export type ApiBeycoCoffeeQuality = {
   type?: 'Specialty' | 'CommodityConventional' | 'LowGrade';
 };
 
-/**
- * Varieties of coffee beans
- */
 export type ApiBeycoCoffeeVariety = {
   /**
    * Variety of coffee beans
@@ -3050,10 +3243,10 @@ export type ApiBeycoCoffeeVariety = {
   customVariety?: string;
 };
 
-/**
- * Array of coffee orders
- */
 export type ApiBeycoOrderCoffees = {
+  /**
+   * Coffee description fields
+   */
   coffee?: ApiBeycoCoffee;
   /**
    * Is fixed price
@@ -3105,12 +3298,12 @@ export type ApiBeycoOrderFields = {
    * When order is available
    */
   availableAt?: string;
+  /**
+   * Location of export
+   */
   portOfExport?: ApiBeycoPortOfExport;
 };
 
-/**
- * Location of export
- */
 export type ApiBeycoPortOfExport = {
   /**
    * Address of facility
@@ -3137,7 +3330,7 @@ export type ApiResponseObject = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
@@ -3145,19 +3338,17 @@ export type ApiResponseObject = {
   /**
    * Response body for successful responses.
    */
-  data?: {
-    [key: string]: unknown;
-  };
+  data?: unknown;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiUserBase = {
   /**
    * Response items.
@@ -3181,22 +3372,25 @@ export type ApiPaginatedResponseApiUserBase = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiUserBase;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response items.
- */
 export type ApiUserBase = {
   /**
    * Entity id
@@ -3235,22 +3429,25 @@ export type ApiResponseApiUserGet = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiUserGet;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiUserGet = {
   /**
    * Entity id
@@ -3301,16 +3498,22 @@ export type ApiResponseApiUser = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiUser;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -3325,9 +3528,6 @@ export type ApiHistoryTimeline = {
   journeyMarkers?: Array<ApiProductJourneyMarker>;
 };
 
-/**
- * The items in the history timeline
- */
 export type ApiHistoryTimelineItem = {
   type?: string;
   name?: string;
@@ -3340,9 +3540,6 @@ export type ApiHistoryTimelineItem = {
   iconType?: 'SHIP' | 'LEAF' | 'WAREHOUSE' | 'QRCODE' | 'OTHER';
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiQrTagPublic = {
   /**
    * The QR code tag
@@ -3390,16 +3587,22 @@ export type ApiResponseApiQrTagPublic = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiQrTagPublic;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -3410,22 +3613,25 @@ export type ApiResponseApiProductLabelBatch = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiProductLabelBatch;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiProductLabelValuesExtended = {
   /**
    * Entity id
@@ -3467,7 +3673,13 @@ export type ApiProductLabelValuesExtended = {
    * Number of true 'traceOrigin' fields over all of batches
    */
   traceOriginCount?: number;
+  /**
+   * B2C settings
+   */
   businessToCustomerSettings?: ApiBusinessToCustomerSettings;
+  /**
+   * Meet the farmers video
+   */
   videoMeetTheFarmers?: ApiCompanyDocument;
   /**
    * Meet the farmers photos
@@ -3486,16 +3698,22 @@ export type ApiResponseApiProductLabelValuesExtended = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiProductLabelValuesExtended;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -3517,7 +3735,7 @@ export type ApiResponseListApiLocation = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
@@ -3530,6 +3748,9 @@ export type ApiResponseListApiLocation = {
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -3559,7 +3780,7 @@ export type ApiResponseBoolean = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
@@ -3572,12 +3793,12 @@ export type ApiResponseBoolean = {
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiProductLabelFeedback = {
   /**
    * Response items.
@@ -3601,16 +3822,22 @@ export type ApiPaginatedResponseApiProductLabelFeedback = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiProductLabelFeedback;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -3621,16 +3848,22 @@ export type ApiResponseApiKnowledgeBlog = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiKnowledgeBlog;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -3641,16 +3874,22 @@ export type ApiResponseApiGlobalSettingsValue = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiGlobalSettingsValue;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -3661,16 +3900,22 @@ export type ApiResponseApiFinalProduct = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiFinalProduct;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -3681,7 +3926,7 @@ export type ApiResponseListApiProductLabelBase = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
@@ -3694,12 +3939,12 @@ export type ApiResponseListApiProductLabelBase = {
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiFinalProduct = {
   /**
    * Response items.
@@ -3723,16 +3968,22 @@ export type ApiPaginatedResponseApiFinalProduct = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiFinalProduct;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -3743,22 +3994,25 @@ export type ApiResponseApiProduct = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiProduct;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiProductListResponse = {
   /**
    * Response items.
@@ -3782,22 +4036,25 @@ export type ApiPaginatedResponseApiProductListResponse = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiProductListResponse;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response items.
- */
 export type ApiProductListResponse = {
   /**
    * Entity id
@@ -3820,16 +4077,22 @@ export type ApiResponseApiProductLabel = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiProductLabel;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -3840,7 +4103,7 @@ export type ApiResponseListApiProductLabelCompanyDocument = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
@@ -3853,12 +4116,12 @@ export type ApiResponseListApiProductLabelCompanyDocument = {
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiProductLabelBatch = {
   /**
    * Response items.
@@ -3882,16 +4145,22 @@ export type ApiPaginatedResponseApiProductLabelBatch = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiProductLabelBatch;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -3902,22 +4171,25 @@ export type ApiResponseApiProductLabelContent = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiProductLabelContent;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiProductLabelAnalytics = {
   /**
    * number of vistis
@@ -3984,22 +4256,25 @@ export type ApiResponseApiProductLabelAnalytics = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiProductLabelAnalytics;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response items.
- */
 export type ApiKnowledgeBlogBase = {
   /**
    * Entity id
@@ -4023,9 +4298,6 @@ export type ApiKnowledgeBlogBase = {
   youtubeUrl?: string;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiKnowledgeBlogBase = {
   /**
    * Response items.
@@ -4049,22 +4321,25 @@ export type ApiPaginatedResponseApiKnowledgeBlogBase = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiKnowledgeBlogBase;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiProductType = {
   /**
    * Response items.
@@ -4088,16 +4363,22 @@ export type ApiPaginatedResponseApiProductType = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiProductType;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -4108,22 +4389,25 @@ export type ApiResponseApiProductType = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiProductType;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiDeliveriesTotal = {
   unitType?: 'DAY' | 'WEEK' | 'MONTH' | 'YEAR';
   totals?: Array<ApiDeliveriesTotalItem>;
@@ -4142,22 +4426,25 @@ export type ApiResponseApiDeliveriesTotal = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiDeliveriesTotal;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiValueChain = {
   /**
    * Response items.
@@ -4181,22 +4468,25 @@ export type ApiPaginatedResponseApiValueChain = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiValueChain;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiCompanyListResponse = {
   /**
    * Response items.
@@ -4220,22 +4510,25 @@ export type ApiPaginatedResponseApiCompanyListResponse = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiCompanyListResponse;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiUserCustomer = {
   /**
    * Response items.
@@ -4259,16 +4552,22 @@ export type ApiPaginatedResponseApiUserCustomer = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiUserCustomer;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -4279,7 +4578,7 @@ export type ApiResponseListApiPlot = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
@@ -4292,12 +4591,12 @@ export type ApiResponseListApiPlot = {
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiCompanyGet = {
   /**
    * Entity id
@@ -4311,6 +4610,9 @@ export type ApiCompanyGet = {
    * company abbreviation
    */
   abbreviation?: string;
+  /**
+   * headquarters
+   */
   headquarters?: ApiAddress;
   /**
    * about the company
@@ -4346,6 +4648,9 @@ export type ApiCompanyGet = {
   mediaLinks?: {
     [key: string]: string;
   };
+  /**
+   * high-resolution logo of the company (jpeg, jpg, png)
+   */
   logo?: ApiDocument;
   /**
    * interview
@@ -4363,6 +4668,9 @@ export type ApiCompanyGet = {
    * company value chains
    */
   valueChains?: Array<ApiValueChain>;
+  /**
+   * Preferred currency of the company
+   */
   currency?: ApiCurrencyType;
   /**
    * Is company allowed to export orders to Beyco platform
@@ -4386,9 +4694,6 @@ export type ApiCompanyGet = {
   supportsCollectors?: boolean;
 };
 
-/**
- * Company users
- */
 export type ApiCompanyUser = {
   /**
    * Entity id
@@ -4431,16 +4736,22 @@ export type ApiResponseApiCompanyGet = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiCompanyGet;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -4451,7 +4762,7 @@ export type ApiResponseListApiCompanyUser = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
@@ -4464,12 +4775,38 @@ export type ApiResponseListApiCompanyUser = {
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
 /**
- * Response body for successful responses.
+ * Generic API response. See documentation for data type for specific type details.
  */
+export type ApiResponseListApiUserBase = {
+  /**
+   * Response status. OK for successful reponses.
+   */
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  /**
+   * Simple message to explain client developers the reason for error.
+   */
+  errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
+  data?: Array<ApiUserBase>;
+  /**
+   * Optional details for unexpected error responses.
+   */
+  errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
+  validationErrorDetails?: ApiValidationErrorDetails;
+};
+
 export type ApiCompanyOnboardingState = {
   /**
    * Entity id
@@ -4488,22 +4825,25 @@ export type ApiResponseApiCompanyOnboardingState = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiCompanyOnboardingState;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiCompanyName = {
   /**
    * Entity id
@@ -4517,6 +4857,9 @@ export type ApiCompanyName = {
    * company abbreviation
    */
   abbreviation?: string;
+  /**
+   * headquarters
+   */
   headquarters?: ApiAddress;
   /**
    * about the company
@@ -4561,22 +4904,25 @@ export type ApiResponseApiCompanyName = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiCompanyName;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiCompanyCustomer = {
   /**
    * Response items.
@@ -4600,22 +4946,25 @@ export type ApiPaginatedResponseApiCompanyCustomer = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiCompanyCustomer;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiCountry = {
   /**
    * Response items.
@@ -4639,16 +4988,22 @@ export type ApiPaginatedResponseApiCountry = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiCountry;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -4659,22 +5014,25 @@ export type ApiResponseApiValueChain = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiValueChain;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiTransaction = {
   /**
    * Response items.
@@ -4698,16 +5056,22 @@ export type ApiPaginatedResponseApiTransaction = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiTransaction;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -4718,16 +5082,22 @@ export type ApiResponseApiStockOrder = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiStockOrder;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -4738,16 +5108,22 @@ export type ApiResponseApiProcessingOrder = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiProcessingOrder;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -4758,28 +5134,37 @@ export type ApiResponseApiStockOrderHistory = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiStockOrderHistory;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiStockOrderHistory = {
   /**
    * Entity id
    */
   id?: number;
+  /**
+   * The Processing order for which the history is requested
+   */
   processingOrder?: ApiProcessingOrder;
+  /**
+   * The Stock order for which the history is requested
+   */
   stockOrder?: ApiStockOrder;
   /**
    * The Stock order output transactions
@@ -4791,14 +5176,14 @@ export type ApiStockOrderHistory = {
   timelineItems?: Array<ApiStockOrderHistoryTimelineItem>;
 };
 
-/**
- * List of history timeline items
- */
 export type ApiStockOrderHistoryTimelineItem = {
   /**
    * Entity id
    */
   id?: number;
+  /**
+   * The Processing order representing this processing step (used when not Purchase order)
+   */
   processingOrder?: ApiProcessingOrder;
   /**
    * Processing evidence types stored values for this stock order
@@ -4808,6 +5193,9 @@ export type ApiStockOrderHistoryTimelineItem = {
    * Other processing evidence documents - evidence types that can be provided but are not mandatory
    */
   otherEvidenceDocuments?: Array<ApiStockOrderEvidenceTypeValue>;
+  /**
+   * Stock order representing this processing step (used in Purchase orders)
+   */
   stockOrder?: ApiStockOrder;
   /**
    * Aggregated Purchase orders
@@ -4819,9 +5207,6 @@ export type ApiStockOrderHistoryTimelineItem = {
   depth?: number;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiStockOrder = {
   /**
    * Response items.
@@ -4845,16 +5230,22 @@ export type ApiPaginatedResponseApiStockOrder = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiStockOrder;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -4865,22 +5256,25 @@ export type ApiResponseApiSemiProduct = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiSemiProduct;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiSemiProduct = {
   /**
    * Response items.
@@ -4904,16 +5298,22 @@ export type ApiPaginatedResponseApiSemiProduct = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiSemiProduct;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -4924,16 +5324,22 @@ export type ApiResponseApiProductOrder = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiProductOrder;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -4944,22 +5350,25 @@ export type ApiResponseApiProcessingEvidenceType = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiProcessingEvidenceType;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiProcessingEvidenceType = {
   /**
    * Response items.
@@ -4983,16 +5392,22 @@ export type ApiPaginatedResponseApiProcessingEvidenceType = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiProcessingEvidenceType;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -5003,22 +5418,25 @@ export type ApiResponseApiProcessingEvidenceField = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiProcessingEvidenceField;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiProcessingEvidenceField = {
   /**
    * Response items.
@@ -5042,16 +5460,22 @@ export type ApiPaginatedResponseApiProcessingEvidenceField = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiProcessingEvidenceField;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -5062,22 +5486,25 @@ export type ApiResponseApiProcessingAction = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiProcessingAction;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiProcessingAction = {
   /**
    * Response items.
@@ -5101,16 +5528,22 @@ export type ApiPaginatedResponseApiProcessingAction = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiProcessingAction;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -5121,22 +5554,25 @@ export type ApiResponseApiPayment = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPayment;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiPayment = {
   /**
    * Response items.
@@ -5160,22 +5596,25 @@ export type ApiPaginatedResponseApiPayment = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiPayment;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiBulkPayment = {
   /**
    * Response items.
@@ -5199,16 +5638,22 @@ export type ApiPaginatedResponseApiBulkPayment = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiBulkPayment;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -5219,16 +5664,22 @@ export type ApiResponseApiBulkPayment = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiBulkPayment;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -5239,22 +5690,25 @@ export type ApiResponseApiMeasureUnitType = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiMeasureUnitType;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiMeasureUnitType = {
   /**
    * Response items.
@@ -5278,22 +5732,25 @@ export type ApiPaginatedResponseApiMeasureUnitType = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiMeasureUnitType;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response items.
- */
 export type ApiGroupStockOrder = {
   /**
    * Entity id
@@ -5354,9 +5811,6 @@ export type ApiGroupStockOrder = {
   available?: boolean;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiGroupStockOrder = {
   /**
    * Response items.
@@ -5380,16 +5834,22 @@ export type ApiPaginatedResponseApiGroupStockOrder = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiGroupStockOrder;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -5400,22 +5860,25 @@ export type ApiResponseApiFacility = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiFacility;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiFacility = {
   /**
    * Response items.
@@ -5439,16 +5902,22 @@ export type ApiPaginatedResponseApiFacility = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiFacility;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -5459,22 +5928,25 @@ export type ApiResponseApiFacilityType = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiFacilityType;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiFacilityType = {
   /**
    * Response items.
@@ -5498,22 +5970,25 @@ export type ApiPaginatedResponseApiFacilityType = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiFacilityType;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiPaginatedListApiCurrencyType = {
   /**
    * Response items.
@@ -5537,22 +6012,25 @@ export type ApiPaginatedResponseApiCurrencyType = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiPaginatedListApiCurrencyType;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
-/**
- * Response body for successful responses.
- */
 export type ApiBeycoTokenResponse = {
   /**
    * JWT token for authentication
@@ -5583,16 +6061,22 @@ export type ApiResponseApiBeycoTokenResponse = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiBeycoTokenResponse;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -5603,16 +6087,22 @@ export type ApiResponseApiBeycoOrderFields = {
   /**
    * Response status. OK for successful reponses.
    */
-  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+  status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
   /**
    * Simple message to explain client developers the reason for error.
    */
   errorMessage?: string;
+  /**
+   * Response body for successful responses.
+   */
   data?: ApiBeycoOrderFields;
   /**
    * Optional details for unexpected error responses.
    */
   errorDetails?: string;
+  /**
+   * Optional details for validation error responses.
+   */
   validationErrorDetails?: ApiValidationErrorDetails;
 };
 
@@ -6033,6 +6523,19 @@ export type CreateOrUpdateProcessingOrderData = {
   query?: never;
   url: '/api/chain/processing-order';
 };
+
+export type CreateOrUpdateProcessingOrderErrors = {
+  /**
+   * The input company has no product association. In that case status is PRODUCT_ASSOCIATION_REQUIRED and errorDetails contains the company ID as a string. Other invalid requests return status VALIDATION_ERROR or INVALID_REQUEST.
+   */
+  400: ApiError;
+  /**
+   * The user is not authorized for the processing action or the input stock order.
+   */
+  403: ApiError;
+};
+
+export type CreateOrUpdateProcessingOrderError = CreateOrUpdateProcessingOrderErrors[keyof CreateOrUpdateProcessingOrderErrors];
 
 export type CreateOrUpdateProcessingOrderResponses = {
   /**
@@ -6577,6 +7080,10 @@ export type CreateUserCustomerPlotData = {
   body: ApiPlot;
   headers?: {
     language?: 'EN' | 'DE' | 'RW' | 'ES';
+    /**
+     * Client-generated idempotency key for an offline record retry
+     */
+    'Idempotency-Key'?: string;
   };
   path: {
     /**
@@ -6612,7 +7119,9 @@ export type ImportFarmersSpreadsheetData = {
      */
     documentId: number;
   };
-  query?: never;
+  query?: {
+    koboSelections?: Array<string>;
+  };
   url: '/api/company/userCustomers/import/farmers/{companyId}/{documentId}';
 };
 
@@ -6625,10 +7134,62 @@ export type ImportFarmersSpreadsheetResponses = {
 
 export type ImportFarmersSpreadsheetResponse = ImportFarmersSpreadsheetResponses[keyof ImportFarmersSpreadsheetResponses];
 
+export type CreateSeparateImportedFarmerData = {
+  body: ApiUserCustomer;
+  headers?: {
+    language?: 'EN' | 'DE' | 'RW' | 'ES';
+  };
+  path: {
+    companyId: number;
+    documentId: number;
+  };
+  query?: {
+    koboSelections?: Array<string>;
+  };
+  url: '/api/company/userCustomers/import/farmers/{companyId}/{documentId}/create-separate';
+};
+
+export type CreateSeparateImportedFarmerResponses = {
+  /**
+   * OK
+   */
+  200: ApiDefaultResponse;
+};
+
+export type CreateSeparateImportedFarmerResponse = CreateSeparateImportedFarmerResponses[keyof CreateSeparateImportedFarmerResponses];
+
+export type ConfirmImportedFarmerPlotsData = {
+  body: ApiUserCustomer;
+  headers?: {
+    language?: 'EN' | 'DE' | 'RW' | 'ES';
+  };
+  path: {
+    companyId: number;
+    documentId: number;
+  };
+  query?: {
+    koboSelections?: Array<string>;
+  };
+  url: '/api/company/userCustomers/import/farmers/{companyId}/{documentId}/confirm-plots';
+};
+
+export type ConfirmImportedFarmerPlotsResponses = {
+  /**
+   * OK
+   */
+  200: ApiDefaultResponse;
+};
+
+export type ConfirmImportedFarmerPlotsResponse = ConfirmImportedFarmerPlotsResponses[keyof ConfirmImportedFarmerPlotsResponses];
+
 export type AddUserCustomerData = {
   body: ApiUserCustomer;
   headers?: {
     language?: 'EN' | 'DE' | 'RW' | 'ES';
+    /**
+     * Client-generated idempotency key for an offline record retry
+     */
+    'Idempotency-Key'?: string;
   };
   path: {
     /**
@@ -7665,6 +8226,52 @@ export type GetProductLabelInstructionsResponses = {
 
 export type GetProductLabelInstructionsResponse = GetProductLabelInstructionsResponses[keyof GetProductLabelInstructionsResponses];
 
+export type ListProductLabelFeedbacksForLabelData = {
+  body?: never;
+  path: {
+    /**
+     * Label id
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * feedback type
+     */
+    type?: 'PRAISE' | 'PROPOSAL' | 'COMPLAINT';
+    /**
+     * Only count, only fetch, or return both values (if null)
+     */
+    requestType?: 'COUNT' | 'FETCH';
+    /**
+     * Number of records to return. Min: 1, default: 100
+     */
+    limit?: number;
+    /**
+     * Number of records to skip before returning. Default: 0, min: 0
+     */
+    offset?: number;
+    /**
+     * Column name to be sorted by, varies for each endpoint, default is id
+     */
+    sortBy?: string;
+    /**
+     * Direction of sorting (ASC or DESC). Default DESC.
+     */
+    sort?: 'ASC' | 'DESC';
+  };
+  url: '/api/product/label/{id}/feedback/list';
+};
+
+export type ListProductLabelFeedbacksForLabelResponses = {
+  /**
+   * OK
+   */
+  200: ApiPaginatedResponseApiProductLabelFeedback;
+};
+
+export type ListProductLabelFeedbacksForLabelResponse = ListProductLabelFeedbacksForLabelResponses[keyof ListProductLabelFeedbacksForLabelResponses];
+
 export type GetProductLabelBatchesData = {
   body?: never;
   path: {
@@ -7752,6 +8359,27 @@ export type GetProductLabelAnalyticsResponses = {
 };
 
 export type GetProductLabelAnalyticsResponse = GetProductLabelAnalyticsResponses[keyof GetProductLabelAnalyticsResponses];
+
+export type DeleteProductKnowledgeBlogData = {
+  body?: never;
+  path: {
+    /**
+     * id
+     */
+    id: number;
+  };
+  query?: never;
+  url: '/api/product/knowledgeBlog/{id}';
+};
+
+export type DeleteProductKnowledgeBlogResponses = {
+  /**
+   * OK
+   */
+  200: ApiDefaultResponse;
+};
+
+export type DeleteProductKnowledgeBlogResponse = DeleteProductKnowledgeBlogResponses[keyof DeleteProductKnowledgeBlogResponses];
 
 export type GetProductKnowledgeBlogData = {
   body?: never;
@@ -8417,6 +9045,26 @@ export type GetCompanyUsersResponses = {
 };
 
 export type GetCompanyUsersResponse = GetCompanyUsersResponses[keyof GetCompanyUsersResponses];
+
+export type FindCompanyUserCandidateData = {
+  body?: never;
+  path: {
+    id: number;
+  };
+  query: {
+    email: string;
+  };
+  url: '/api/company/profile/{id}/user-candidate';
+};
+
+export type FindCompanyUserCandidateResponses = {
+  /**
+   * OK
+   */
+  200: ApiResponseListApiUserBase;
+};
+
+export type FindCompanyUserCandidateResponse = FindCompanyUserCandidateResponses[keyof FindCompanyUserCandidateResponses];
 
 export type GetCompanyOnboardingStateData = {
   body?: never;
@@ -10088,6 +10736,10 @@ export type ListPaymentsByPurchaseData = {
      */
     preferredWayOfPayment?: 'CASH' | 'CASH_VIA_COLLECTOR' | 'BANK_TRANSFER' | 'CHEQUE' | 'OFFSETTING' | 'UNKNOWN';
     /**
+     * Recorded payment type
+     */
+    paymentType?: 'CASH' | 'CASH_VIA_COLLECTOR' | 'BANK_TRANSFER' | 'CHEQUE' | 'OFFSETTING';
+    /**
      * Payment status
      */
     paymentStatus?: 'UNCONFIRMED' | 'CONFIRMED';
@@ -10149,6 +10801,10 @@ export type ListPaymentsByCompanyData = {
      * Preferred way of payment
      */
     preferredWayOfPayment?: 'CASH' | 'CASH_VIA_COLLECTOR' | 'BANK_TRANSFER' | 'CHEQUE' | 'OFFSETTING' | 'UNKNOWN';
+    /**
+     * Recorded payment type
+     */
+    paymentType?: 'CASH' | 'CASH_VIA_COLLECTOR' | 'BANK_TRANSFER' | 'CHEQUE' | 'OFFSETTING';
     /**
      * Payment status
      */

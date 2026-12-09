@@ -16,6 +16,9 @@ export const WAYS_OF_PAYMENT: { value: WayOfPayment; label: string }[] = [
   { value: "UNKNOWN", get label() { return t("stock.fields.unknown"); } },
 ];
 
+/** Types a payment can be recorded with (`ApiPayment.paymentType`): the ways of payment without Unknown. */
+export const PAYMENT_TYPES = WAYS_OF_PAYMENT.filter((w) => w.value !== "UNKNOWN");
+
 export const ORDER_TYPES: Record<StockOrderType, string> = {
   get PURCHASE_ORDER() { return t("stock.fields.purchaseOrder"); },
   get PROCESSING_ORDER() { return t("stock.fields.processingOrder"); },

@@ -419,6 +419,7 @@
       "areYouSureYouWantToRemoveThe": "Urashakagukuramo uruhererekane nyongeragaciro? Gukomeza muri runo ruhererekane nyongeragaciro ntibiri bube bigishoboka.",
       "cannotActivateCompany": "Ntibishoboka gukora kompanyi.",
       "cannotDeactivateCompany": "Ntibishoboka guhagarika kompanyi.",
+      "enterTheCompleteEMail": "Abayobozi b'ikigo: andika aderesi imeri yuzuye y'umukoresha ufite konti ikora.",
       "listOfCompaniesTotal": "Urutonde rwa kompanyi · {{total}} zose hamwe",
       "mergeCompanyTo": "Huza kompanyi",
       "provideTheUrlLinksTo": "Tanga URL zijyana ku nkuta z'imbugankoranyambaga za kompanyi yawe (Facebook, Instagram, Twitter, YouTube, other)",
@@ -1597,7 +1598,6 @@
         "totalAmount": "Amafaranga yose hamwe",
         "totalAmountPaid": "Amafaranga yose hamwe yishyuwe",
         "totalPaid": "Ayishyuwe yose hamwe",
-        "wayOfPayment": "Uburyo bwo kwishyura",
         "womenOnly": "Abagore gusa",
         "womenPremium": "Agahimbazamusyi k'abagore"
       },
@@ -1782,13 +1782,11 @@
   },
   "userCustomers": {
     "buttons": {
-      "accept": "Emeza",
       "add": "Ongeraho {{one}}",
       "addCollector": "Ongeraho ukusanya umusaruro",
       "exportFarmerData": "Kohereza amakuru y'abahinzi",
       "import": "Shyiramo",
-      "importFarmers": "Kwinjiza abahinzi benshi icyarimwe",
-      "reject": "Hakana"
+      "importFarmers": "Kwinjiza abahinzi benshi icyarimwe"
     },
     "descriptions": {
       "deleteCollectorConfirm": "Urashaka koko gusiba uyu ukusanya umusaruro?",
@@ -1845,7 +1843,6 @@
       "importFailed": "Kwinjiza byanze",
       "noFarmersImported": "Nta bahinzi wavanyemo",
       "pleaseCheckTheDataOn": "Reba amakuru ku ipaji y'abahinzi.",
-      "someDuplicateFarmersWithSame": "Habonetse abahinzi basa bafite izina, irindi zina n'umudugudu bimwe. Emera cyangwa wange ibisubiramo.",
       "thereAreValidationErrorsIn": "Hano hari amakosa yo kwemeza murupapuro rwatanzwe rwabahinzi. Nyamuneka reba hano hepfo."
     },
     "placeholders": {

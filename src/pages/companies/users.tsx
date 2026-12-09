@@ -1,20 +1,23 @@
 import { useNotification, useTranslate } from "@refinedev/core";
 import { Pencil, Plus, Trash2, UserRound } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import type { ApiCompanyUser, ApiUserBase } from "@/client/types.gen";
 import { useConfirm } from "@/components/app/confirm";
 import { SimpleCombobox, SimpleSelect } from "@/components/app/controls";
 import { PageLoader, Section } from "@/components/app/page";
 import { Button } from "@/components/ui/button";
-import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { useIdentity, useRefreshIdentity } from "@/hooks/use-session";
-import { isAdmin } from "@/providers/auth";
+import { isAdmin, isCompanyAdmin } from "@/providers/auth";
 import { CompanyTabs } from "./company-tabs";
 import { call, useApi, useApiMutation } from "@/lib/http";
 import { ep } from "@/lib/endpoints";
 import { COMPANY_ROLE_ORDER, type CompanyRole, useRoleLabels } from "@/hooks/use-roles";
+
+const COMPLETE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function useRoles() {
   const { company: label } = useRoleLabels();
@@ -27,6 +30,8 @@ export function CompanyUsers() {
   const companyId = Number(useParams().id);
   const { user } = useIdentity();
   const admin = isAdmin(user);
+  // Company admins can add existing users too, found by their exact e-mail.
+  const canAdd = admin || isCompanyAdmin(user, companyId);
   const [editing, setEditing] = useState<number | "new" | null>(null);
 
   const {
@@ -63,14 +68,14 @@ export function CompanyUsers() {
                 companyId={companyId}
                 open
                 existing={users.map((u) => u.id!)}
-                regional={user?.role === "REGIONAL_ADMIN"}
+                search={user?.role === "SYSTEM_ADMIN" ? "all" : user?.role === "REGIONAL_ADMIN" ? "regional" : "email"}
                 onClose={() => setEditing(null)}
                 onChanged={refetch}
               />
             )}
           </ul>
         )}
-        {admin && editing !== "new" && (
+        {canAdd && editing !== "new" && (
           <Button variant="outline" size="sm" className="self-start" onClick={() => setEditing("new")}>
             <Plus />
             {translate("companies.buttons.addNew")}
@@ -87,7 +92,7 @@ function CompanyUserItem({
   member,
   open,
   existing = [],
-  regional = false,
+  search = "all",
   onEdit,
   onClose,
   onChanged,
@@ -98,7 +103,8 @@ function CompanyUserItem({
   member?: ApiCompanyUser;
   open: boolean;
   existing?: number[];
-  regional?: boolean;
+  /** How a new member is found: system admins list all users, regional admins their region, company admins enter an exact e-mail. */
+  search?: "all" | "regional" | "email";
   onEdit?: () => void;
   onClose: () => void;
   onChanged: () => void;
@@ -111,26 +117,41 @@ function CompanyUserItem({
   const { user: me } = useIdentity();
   const refreshIdentity = useRefreshIdentity();
   const isNew = !member;
+  const fieldId = `company-user-${member?.id ?? "new"}`;
   const [userId, setUserId] = useState<number | null>(member?.id ?? null);
   const [role, setRole] = useState<CompanyRole | null>(member?.companyRole ?? null);
   const [submitted, setSubmitted] = useState(false);
 
   const query = { requestType: "FETCH" as const, limit: 1000, sortBy: "name", sort: "ASC" as const };
   const notMember = (r?: { items?: ApiUserBase[] }) => (r?.items ?? []).filter((u) => !existing.includes(u.id!));
-  const regionalUsers = useApi(ep.regionalAdminListUsers, { query }, { enabled: isNew && regional, select: notMember });
-  const allUsers = useApi(ep.adminListUsers, { query }, { enabled: isNew && !regional, select: notMember });
-  const candidates = (regional ? regionalUsers.data : allUsers.data) ?? [];
+  const regionalUsers = useApi(ep.regionalAdminListUsers, { query }, { enabled: isNew && search === "regional", select: notMember });
+  const allUsers = useApi(ep.adminListUsers, { query }, { enabled: isNew && search === "all", select: notMember });
+  const candidates = (search === "regional" ? regionalUsers.data : allUsers.data) ?? [];
+
+  // Exact e-mail lookup (company admins): looked up once typing pauses.
+  const [email, setEmail] = useState("");
+  const [lookupEmail, setLookupEmail] = useState("");
+  useEffect(() => {
+    const id = setTimeout(() => setLookupEmail(email.trim()), 400);
+    return () => clearTimeout(id);
+  }, [email]);
+  const completeEmail = lookupEmail.length <= 254 && COMPLETE_EMAIL.test(lookupEmail);
+  const lookup = useApi(
+    ep.findCompanyUserCandidate,
+    { path: { id: companyId }, query: { email: lookupEmail } },
+    { enabled: isNew && search === "email" && completeEmail, select: (r) => r ?? [] }
+  );
+  const found = completeEmail && lookupEmail === email.trim() ? lookup.data?.[0] : undefined;
+  const alreadyMember = !!found && existing.includes(found.id!);
+  useEffect(() => {
+    if (search === "email") setUserId(found && !alreadyMember ? found.id! : null);
+  }, [search, found, alreadyMember]);
 
   const save = useApiMutation({
     mutationFn: async () => {
-      if (isNew) {
-        await call(ep.executeCompanyAction, {
-          path: { action: "ADD_USER_TO_COMPANY" },
-          body: { companyId, userId: userId! },
-        });
-      }
+      // A new member gets the role in the same action.
       await call(ep.executeCompanyAction, {
-        path: { action: "SET_USER_COMPANY_ROLE" },
+        path: { action: isNew ? "ADD_USER_TO_COMPANY" : "SET_USER_COMPANY_ROLE" },
         body: { companyId, userId: userId!, companyUserRole: role! },
       });
     },
@@ -197,8 +218,28 @@ function CompanyUserItem({
     <li className="flex flex-col gap-3 rounded-md border border-primary/40 bg-muted/30 p-3">
       <div className="grid gap-3 sm:grid-cols-2">
         <Field data-invalid={(submitted && userId == null) || undefined}>
-          <FieldLabel>{translate("companies.fields.user")}</FieldLabel>
-          {isNew ? (
+          <FieldLabel htmlFor={`${fieldId}-user`}>{translate("companies.fields.user")}</FieldLabel>
+          {isNew && search === "email" ? (
+            <>
+              <Input
+                id={`${fieldId}-user`}
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                aria-invalid={(submitted && userId == null) || undefined}
+                placeholder={translate("companies.placeholders.completeEMailAddress")}
+              />
+              <FieldDescription>
+                {found
+                  ? alreadyMember
+                    ? translate("companies.texts.alreadyAMember", { name: found.name, surname: found.surname })
+                    : translate("companies.texts.userFound", { name: found.name, surname: found.surname })
+                  : completeEmail && lookupEmail === email.trim() && lookup.isSuccess
+                    ? translate("companies.texts.noActiveUserWithThisEMail")
+                    : translate("companies.descriptions.enterTheCompleteEMail")}
+              </FieldDescription>
+            </>
+          ) : isNew ? (
             <SimpleCombobox
               options={candidates.map((u) => ({ value: u.id!, label: `${u.name} ${u.surname} (${u.email})` }))}
               value={userId}
@@ -217,8 +258,14 @@ function CompanyUserItem({
           )}
         </Field>
         <Field data-invalid={(submitted && role == null) || undefined}>
-          <FieldLabel>{translate("companies.fields.companyRole")}</FieldLabel>
-          <SimpleSelect options={roles.options} value={role} onChange={setRole} invalid={submitted && role == null} />
+          <FieldLabel htmlFor={`${fieldId}-role`}>{translate("companies.fields.companyRole")}</FieldLabel>
+          <SimpleSelect
+            id={`${fieldId}-role`}
+            options={roles.options}
+            value={role}
+            onChange={setRole}
+            invalid={submitted && role == null}
+          />
           {submitted && role == null && (
             <FieldError>{translate("companies.errors.roleIsRequired")}</FieldError>
           )}

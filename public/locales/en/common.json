@@ -434,6 +434,7 @@
       "areYouSureYouWantToRemoveThe": "Are you sure you want to remove the value chain? Processing on these value chains will not work anymore.",
       "cannotActivateCompany": "Cannot activate company.",
       "cannotDeactivateCompany": "Cannot deactivate company.",
+      "enterTheCompleteEMail": "Company administrators: enter the complete email address of an active user.",
       "listOfCompaniesTotal": "List of companies · {{total}} total",
       "mergeCompanyTo": "Merge company {{name}} to:",
       "provideTheUrlLinksTo": "Provide the URL links to your social media accounts (Facebook, Instagram, Twitter, YouTube, other)",
@@ -506,6 +507,7 @@
       "userRemovedFromCompany": "User removed from company"
     },
     "placeholders": {
+      "completeEMailAddress": "Complete e-mail address",
       "searchByNameOrE": "Search by name or e-mail…",
       "selectCompany": "Select company"
     },
@@ -576,9 +578,12 @@
       }
     },
     "texts": {
+      "alreadyAMember": "{{name}} {{surname}} is already a member of this company.",
+      "noActiveUserWithThisEMail": "No active user has this e-mail address.",
       "noUsers": "No users",
       "onlyAdminsOfThisCompany": "Only admins of this company can open this tab.",
-      "selectAValueChainFirst": "Select a value chain first."
+      "selectAValueChainFirst": "Select a value chain first.",
+      "userFound": "Found: {{name}} {{surname}}"
     },
     "titles": {
       "additionalAttributes": "Additional attributes",
@@ -1633,7 +1638,6 @@
         "totalAmount": "Total amount",
         "totalAmountPaid": "Total amount paid",
         "totalPaid": "Total paid",
-        "wayOfPayment": "Way of payment",
         "womenOnly": "Women only",
         "womenPremium": "Women premium"
       },
@@ -1822,15 +1826,17 @@
   },
   "userCustomers": {
     "buttons": {
-      "accept": "Accept",
       "add": "Add {{one}}",
       "addCollector": "Add collector",
+      "addPlotsToExistingFarmer": "Add plots to existing farmer",
+      "createSeparateFarmer": "Create separate farmer",
       "exportFarmerData": "Export farmer data",
       "import": "Import",
       "importFarmers": "Import farmers",
-      "reject": "Reject"
+      "skip": "Skip"
     },
     "descriptions": {
+      "chooseTheGeometryColumnFor": "Choose the geometry column for each sheet, or explicitly skip sheets that do not contain plots. Skipped sheets will not be imported.",
       "deleteCollectorConfirm": "Are you sure you want to delete the collector?",
       "deleteFarmerConfirm": "Are you sure you want to delete the farmer?",
       "listOfCollectorsTotal": "List of collectors · {{total}} total",
@@ -1845,6 +1851,7 @@
       "errorInCell": "Error in cell {{cellAddress}} –",
       "errorsInRow": "Errors in row",
       "genderIsRequired": "Gender is required",
+      "invalidGeoData": "The plot geometry is invalid or the GeoID could not be resolved",
       "productTypesAreRequired": "Product types are required",
       "theCellCannotBeEmpty": "The cell cannot be empty",
       "theProvidedValueInThe": "The provided value in the cell is invalid",
@@ -1872,6 +1879,7 @@
       "organicCertifiedArea": "Organic certified area",
       "organicFarm": "Organic farm",
       "phoneNumber": "Phone number",
+      "skipThisSheet": "Skip this sheet (do not import its data)",
       "smartPhone": "Smart phone",
       "spreadsheetOfFarmers": "Spreadsheet of farmers",
       "startedTransitionToOrganic": "Started transition to organic",
@@ -1879,16 +1887,19 @@
       "userId": "User ID"
     },
     "notifications": {
+      "chooseAnActionForEverySheet": "Choose an action for every sheet before importing.",
       "duplicatesFound": "Duplicates found",
       "farmerSuccessfullyImported": "Farmer successfully imported",
       "farmersSuccessfullyImported": "Farmers successfully imported",
       "importFailed": "Import failed",
       "noFarmersImported": "No farmers imported",
       "pleaseCheckTheDataOn": "Please check the data on the Farmers page.",
-      "someDuplicateFarmersWithSame": "Some duplicate farmers with same name, surname and village were found. Please accept or reject duplicates.",
+      "plotsAddedToTheExistingFarmer": "Plots added to the existing farmer.",
+      "someFarmersMayAlreadyExist": "Some farmers may already exist. Choose how to handle each one.",
       "thereAreValidationErrorsIn": "There are validation errors in the provided spreadsheet of farmers. Please check them below."
     },
     "placeholders": {
+      "chooseAnAction": "Choose an action",
       "enterAccountHoldersName": "Enter account holder's name",
       "enterAccountNumber": "Enter account number",
       "enterAdditionalInformation": "Enter additional information",

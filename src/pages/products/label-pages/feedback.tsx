@@ -5,7 +5,6 @@ import { Check, Download } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
 import type { ApiProductLabelFeedback } from "@/client/types.gen";
 import { RowActions, SimpleSelect, Toolbar, humanize } from "@/components/app/controls";
-import { PageLoader } from "@/components/app/page";
 import { DataTable } from "@/components/refine-ui/data-table/data-table";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -13,7 +12,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { useTableFilter } from "@/hooks/use-table-filter";
 import { saveBlob } from "@/lib/download";
 import { ep } from "@/lib/endpoints";
-import { call, useApi } from "@/lib/http";
+import { call } from "@/lib/http";
 import { t } from "@/lib/i18n";
 import { LabelPageHeader, useLabelParams } from "./shared";
 
@@ -24,15 +23,11 @@ const FEEDBACK_TYPES = [
   { value: "COMPLAINT", get label() { return t("products.labelPages.fields.complaint"); } },
 ];
 
+const EXPORT_PAGE = 100;
+
 /** `/product-labels/:id/labels/:labelId/feedback` (ProductLabelFeedbackPageComponent) */
 export function LabelFeedback() {
   const { labelId } = useLabelParams();
-  const { data: label } = useApi(ep.getProductLabel, { path: { id: labelId } });
-  if (!label?.uuid) return <PageLoader />;
-  return <FeedbackTable labelUid={label.uuid} />;
-}
-
-function FeedbackTable({ labelUid }: { labelUid: string }) {
   const translate = useTranslate();
   const [viewing, setViewing] = useState<ApiProductLabelFeedback | null>(null);
   const columns = useMemo<ColumnDef<ApiProductLabelFeedback>[]>(
@@ -98,7 +93,7 @@ function FeedbackTable({ labelUid }: { labelUid: string }) {
     columns,
     refineCoreProps: {
       resource: "label-feedbacks",
-      meta: { labelUid },
+      meta: { labelId },
       sorters: { initial: [{ field: "email", order: "asc" }] },
       syncWithLocation: true,
     },
@@ -109,8 +104,17 @@ function FeedbackTable({ labelUid }: { labelUid: string }) {
   async function downloadEmails() {
     setDownloading(true);
     try {
-      const res = await call(ep.listProductLabelFeedbacks, { path: { labelUid }, query: { sort: "DESC" } });
-      const emails = (res?.items ?? []).map((f) => f.email).filter(Boolean);
+      // One request returns at most `limit` feedbacks, so page through all of them.
+      const emails: string[] = [];
+      for (let offset = 0; ; offset += EXPORT_PAGE) {
+        const res = await call(ep.listProductLabelFeedbacksForLabel, {
+          path: { id: labelId },
+          query: { limit: EXPORT_PAGE, offset, sort: "DESC" },
+        });
+        const items = res?.items ?? [];
+        emails.push(...items.flatMap((f) => (f.email ? [f.email] : [])));
+        if (items.length < EXPORT_PAGE || offset + items.length >= (res?.count ?? 0)) break;
+      }
       saveBlob(
         new Blob([["Email,", ...emails.map((e) => `${e},`)].join("\n") + "\n"], { type: "text/csv" }),
         "feedback-emails.csv"

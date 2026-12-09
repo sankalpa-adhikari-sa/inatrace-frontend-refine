@@ -36,8 +36,12 @@ export function UserList() {
   const { open: notify } = useNotification();
   const isSystemAdmin = me?.role === "SYSTEM_ADMIN";
   const isRegionalAdmin = me?.role === "REGIONAL_ADMIN";
-  // System admins see "my users" by default and can widen to all users.
-  const [mineOnly, setMineOnly] = useState(true);
+  // System and regional admins can switch between "my users" (users of their own companies) and the wider
+  // list: all users for a system admin, the users of their region for a regional admin. Regional admins
+  // start on their region, system admins on "my users".
+  // (Default derived at render, so it is right even if the identity loads after the first render.)
+  const [mineOnlyChoice, setMineOnly] = useState<boolean>();
+  const mineOnly = mineOnlyChoice ?? !isRegionalAdmin;
 
   const columns = useMemo<ColumnDef<ApiUserBase>[]>(
     () => [
@@ -92,7 +96,7 @@ export function UserList() {
     columns,
     refineCoreProps: {
       resource: "users",
-      meta: { scope: isRegionalAdmin ? "regional" : isSystemAdmin && !mineOnly ? "all" : "mine" },
+      meta: { scope: mineOnly ? "mine" : isRegionalAdmin ? "regional" : isSystemAdmin ? "all" : "mine" },
       sorters: { initial: [{ field: "name", order: "asc" }] },
       syncWithLocation: true,
     },
@@ -187,7 +191,7 @@ export function UserList() {
           onChange={setRole}
           placeholder={translate("users.placeholders.allRoles")}
         />
-        {isSystemAdmin && (
+        {(isSystemAdmin || isRegionalAdmin) && (
           <div className="flex items-center gap-2">
             <Switch id="my-users" checked={mineOnly} onCheckedChange={setMineOnly} />
             <Label htmlFor="my-users">{translate("users.fields.myUsersOnly")}</Label>

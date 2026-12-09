@@ -240,6 +240,8 @@ Deliberate differences from the original Angular frontend:
 - Saving your profile returns to the page you came from, as Angular did; an admin saving a user returns to the
   users list (Angular went to `/home` when no `returnUrl` was given). Back buttons that go back in history fall
   back to `/home` when the page was opened directly.
+- Regional admins get the "My users only" switch on the users list too (`/api/user/list`, users of their own
+  companies); it starts off, showing their region (`/api/user/regional-admin/list`), as Angular always did.
 - Beyco token refresh actually runs (Angular scheduled it but never sent the request).
 - The dashboard shows the processing output / input ratio as its own chart (Angular put it on a second y-axis).
 - The "Offsetting" payment option was labelled "Cheque" in Angular; it is labelled correctly here.

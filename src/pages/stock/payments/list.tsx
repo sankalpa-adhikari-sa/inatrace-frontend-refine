@@ -19,7 +19,7 @@ import { Field, FieldLabel } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
 import { useSelectedCompany } from "@/hooks/use-session";
 import { useUrlFilters } from "@/hooks/use-url-state";
-import { WAYS_OF_PAYMENT, day, fmt, personName, toApiDay, today, useStockPermissions, wayOfPaymentLabel } from "../shared";
+import { PAYMENT_TYPES, day, fmt, personName, toApiDay, today, useStockPermissions, wayOfPaymentLabel } from "../shared";
 import { call, download, useApi, useInvalidateData } from "@/lib/http";
 import { ep } from "@/lib/endpoints";
 import { t } from "@/lib/i18n";
@@ -48,7 +48,8 @@ export function PaymentsTab() {
 
   const filters = useMemo(
     () => ({
-      preferredWayOfPayment: wayOfPayment || undefined,
+      // The type recorded on the payment (not the delivery's preferred way of payment).
+      paymentType: PAYMENT_TYPES.some((w) => w.value === wayOfPayment) ? wayOfPayment : undefined,
       query: query || undefined,
       productionDateStart: from ? toApiDay(from) : undefined,
       productionDateEnd: to ? toApiDay(to) : undefined,
@@ -83,8 +84,8 @@ export function PaymentsTab() {
           <SearchInput value={query} onChange={setQuery} placeholder={translate("stock.payments.placeholders.searchByFarmerNameOr")} />
           <SimpleSelect
             className="sm:w-48"
-            options={[{ value: "", label: translate("stock.payments.fields.anyWayOfPayment") }, ...WAYS_OF_PAYMENT]}
-            value={wayOfPayment}
+            options={[{ value: "", label: translate("stock.payments.fields.anyWayOfPayment") }, ...PAYMENT_TYPES]}
+            value={PAYMENT_TYPES.some((w) => w.value === wayOfPayment) ? wayOfPayment : ""}
             onChange={(v) => setWayOfPayment(v ?? "")}
           />
           <DateRangePicker
@@ -190,10 +191,10 @@ export function PaymentsTable({
       },
       {
         id: "way",
-        header: translate("stock.payments.fields.wayOfPayment"),
+        header: translate("stock.payments.fields.paymentType"),
         meta: { card: "meta", icon: CreditCard },
         enableSorting: false,
-        cell: ({ row }) => wayOfPaymentLabel(row.original.preferredWayOfPayment),
+        cell: ({ row }) => (row.original.paymentType ? wayOfPaymentLabel(row.original.paymentType) : "-"),
       },
       {
         id: "status",

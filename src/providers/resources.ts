@@ -134,9 +134,9 @@ export const resources: Record<string, ResourceDef> = {
     remove: (id) => req(ep.deleteProductLabelBatch, withId(id)),
   },
 
-  // Listed by the label's uuid (a public endpoint).
+  // The authenticated list: the public one leaves out the consumers' e-mail and answers.
   "label-feedbacks": {
-    list: (meta) => req(ep.listProductLabelFeedbacks, { path: { labelUid: meta.labelUid } }),
+    list: (meta) => req(ep.listProductLabelFeedbacksForLabel, { path: { id: num(meta.labelId) } }),
     remove: (id) => req(ep.deleteProductLabelFeedback, withId(id)),
   },
 
