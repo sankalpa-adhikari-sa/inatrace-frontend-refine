@@ -227,7 +227,7 @@ export function B2cHeader({ current }: { current: string }) {
             className="hidden min-w-0 md:block md:w-full lg:ml-auto lg:w-auto"
           >
             <ul className="-mb-px flex gap-1 overflow-x-auto">
-              {tabs.map(({ key, label }, i) => (
+              {tabs.map(({ key, label }) => (
                 <li key={key}>
                   <NavLink
                     to={`${base}/${key}`}
@@ -238,9 +238,6 @@ export function B2cHeader({ current }: { current: string }) {
                         : "border-transparent text-neutral-600 hover:border-neutral-300 hover:text-neutral-900"
                     )}
                   >
-                    <span className={cn("font-mono text-xs", current === key ? "text-brand" : "text-neutral-400")}>
-                      {chapterNumber(i)}
-                    </span>
                     {label}
                   </NavLink>
                 </li>

@@ -264,7 +264,7 @@ Deliberate differences from the original Angular frontend:
 - The B2C "Producers" tab skips the "Learn more about…" heading and the producer-organization heading when
   there is nothing under them (Angular always rendered them empty).
 - The B2C product page (`/p-cd/…`) has its own layout, in the label's colours:
-  - The tabs are numbered chapters, in a sticky header on wide screens and in a bottom tab bar on phones.
+  - The tabs are chapters, in a sticky header on wide screens and in a bottom tab bar on phones.
     Each chapter shows its number ("02 / 05") and ends with a link to the next one.
   - A scanned batch is marked "Scanned · Lot …" with its order number.
   - The intro adds the label's description, key facts (origin, farmers, processing steps) and a card for
